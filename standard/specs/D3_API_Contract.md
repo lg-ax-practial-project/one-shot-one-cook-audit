@@ -5,7 +5,7 @@
 > - **알려진 차이**: 명세에만 있는 API 10개 〔임시·G10〕(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔임시·G11〕(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - `plan_version` 의미 〔임시·G7〕: 이 문서는 상태 버전(생성 시 0), D4는 계획 버전(기본 1), 코드는 세션·Agent 두 버전. 결정 전까지 **코드 현행 동작**을 따른다.
 > - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기.
-> - 단계 카드 〔임시·G2〕: Planning `CookingTask`에 `title`·`ingredients[{name, amount_text}]` 추가 → Backend가 같은 task ID로 Session `tasks[]`에 투영. Session `label`은 호환용으로 유지하고 Planning `label`(분류값)을 제목으로 쓰지 않는다.
+> - 단계 카드 〔임시·G2〕: Planning `CookingTask`에 `title`·`ingredients[{name, amount_text}]` 추가 → Backend가 같은 task ID로 Session `tasks[]`에 투영. Session `label`은 호환용으로 유지하고 Planning `label`(분류값)을 제목으로 쓰지 않는다. 원문에 없는 분량은 추정하지 않는다 (안지성 의견 12/11, PR #3).
 > - 정본은 Notion 〔D-003〕. OpenAPI 〔임시·G1〕: 위 결정을 반영한 **뒤에** 라우터에서 `openapi.json`을 재생성하고 CI에서 차이를 검사한다.
 > - 오류 코드 추가 〔임시·G13〕: `SAFETY_CONFIRMATION_REQUIRED`, `SAFETY_MINIMUM_UNMET`, `GUEST_DISABLED`, `FEATURE_DISABLED`를 11장 표에 추가한다.
 
@@ -245,7 +245,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 �
 | --- | --- |
 | `check_id` | 예: `karaage_core_temp` |
 | `accepted_methods` | 인정하는 확인 방법. 닭고기는 사용자 확인(`SAFETY_CONFIRMATION`) 〔D-001·D-002〕 |
-| `threshold` | 안전 최소 시간 `min_elapsed_s`(서버 시각 기준). **값과 기산 작업은 결정 대기** 〔임시·G3〕: 가열 작업에 둘지 확인 작업에 둘지 한부용이 정한다(안전·개별). 결정 전 현행 코드는 0초라 검사가 걸리지 않는다 |
+| `threshold` | 안전 최소 시간 `min_elapsed_s`(서버 시각 기준). 기산은 **가열 작업의 가열 시작 시각** 〔임시·G3〕(안지성 의견 12/11, PR #3). **값은 결정 대기**(한부용, 안전·개별). 결정 전 현행 코드는 0초라 검사가 걸리지 않는다 |
 | `threshold_text` | 화면에 보여줄 문장 |
 | `source` | 기준의 근거 문서와 URL (공공기관 자료 우선) |
 | `verified`, `verified_by`, `verified_at` | 팀이 근거를 확인했는지 |

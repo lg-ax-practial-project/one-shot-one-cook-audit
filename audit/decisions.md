@@ -29,7 +29,7 @@
 | 영역 | 파일 | 담당 |
 |---|---|---|
 | Agent Cooking | `backend/agent/cooking/engine.py`, `schemas.py`(`CORE_TEMPERATURE`, `FOOD_THERMOMETER`), `validator.py`, `backend/playground/cooking_panel.py`, `backend/agent/tests/test_cooking_generated_policy.py` | 한부용(Cooking 예외) |
-| Agent Planning·Recommendation | `backend/agent/planning/autogen.py`, `backend/agent/recommendation/engine.py`, `policy.json`, `backend/agent/tests/test_autogen.py` | 확인 필요(안지성 추정 — 안지성 파트 문서에서 확인 요청) |
+| Agent Planning | `backend/agent/planning/autogen.py`, `backend/agent/tests/test_autogen.py`, Planning WIP의 온도계 분기(#149·#152) | 안지성(12/11 확인). Recommendation `engine.py`·`policy.json`은 키워드 오탐이라 제외(안지성 Q07) |
 | Backend | `backend/app/schemas/contracts.py`, `backend/app/services/agent_cooking.py`, `backend/tests/test_agent_cooking.py` | 김민 |
 | Flutter | `frontend/lib/plan/cooking_plan_api.dart`, `frontend/lib/prototype/prototype_flow.dart`, `frontend/assets/prototype_v7/navigation.js`(226행 측정 전송, T-C5), `frontend/test/agent_cooking_flow_test.dart`, `frontend/test/cooking_plan_api_test.dart` | 김아현(로컬 제거분 push) |
 
