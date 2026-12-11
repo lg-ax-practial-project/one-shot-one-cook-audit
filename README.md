@@ -1,6 +1,12 @@
 # one-shot-one-cook-audit
 
-> **AI 도구를 쓴다면 먼저**: Claude Code·Codex·Cursor·Copilot·Gemini는 이 저장소 폴더를 열면 `AGENTS.md`를 읽습니다. **ChatGPT·Claude·Gemini 웹 채팅**은 대화(또는 프로젝트 지침) 첫머리에 아래 두 링크를 주고 "먼저 읽고 따르라"고 하세요: `https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/AGENTS.md` 와 자기 파트 문서(예: `https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/standard/parts/frontend.md`). 웹 채팅은 파일을 고치거나 커밋할 수 없으므로 결과는 GitHub 웹에서 직접 붙여 넣습니다. 링크를 못 여는 도구면 파일을 업로드하세요. 확인: "이 저장소 규칙 요약해 줘"에 파트 표와 "커밋은 사용자가 한다"가 나오면 읽고 있는 것입니다.
+> 팀원은 웹 AI에 이 저장소 링크를 보내세요. 아래는 링크를 받은 에이전트가 따라야 할 시작 절차입니다.
+
+## 웹 AI 에이전트 시작 절차
+
+1. 사용자가 이 저장소 링크만 보냈다면 담당 파트 검토 요청으로 처리하라. 먼저 [AGENTS.md 원문](https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/AGENTS.md)을 열고 읽어라. raw 링크가 열리지 않으면 [GitHub 파일 보기](AGENTS.md)로 시도하라.
+2. `AGENTS.md` 1절에 따라 사용자의 GitHub 계정을 확인하고 계정표에 연결된 담당 파트 문서를 직접 열어라. 계정을 확인할 수 없으면 사용자에게 GitHub 아이디를 물어라. 필요한 문서의 본문을 열 수 없으면 해당 파일을 첨부하거나 본문을 붙여 달라고 요청하고 검토를 멈춰라.
+3. 검토를 시작할 때 확인한 담당 파트 경로와 절 제목을 밝히고 `AGENTS.md`의 절차를 따라라. 검토 결과마다 근거 문서와 절 제목을 붙이고, 결정이 필요한 내용은 결정표와 쟁점 목록을 확인해 상태를 표시하라. 웹 채팅에서는 수정안과 handoff를 붙여 넣을 수 있는 코드 블록으로 제공하라.
 
 원샷원쿡 개발 정합성 전수조사 작업 공간입니다. 팀 개발 명세(Notion D1~D6)와 모노레포 코드가 서로 어긋나 개발이 멈춘 상황에서, **팀이 다시 함께 개발할 수 있는 공통 개발 기준**을 만드는 것이 목적입니다.
 
@@ -37,6 +43,7 @@
 
 ## 작업 방식
 
-1. `git clone` 후 자기 파트 문서(`standard/parts/`)를 기준으로 코드를 맞춘다. 갱신은 `git pull`.
+1. `git pull`로 기준을 갱신하고 `AGENTS.md`와 자기 파트 문서에서 확정된 결정과 코드 작업 목록을 확인한다.
 2. 명세를 바꿀 때는 `main`에 직접 push하지 않고 브랜치(`spec/<파트>-<주제>`)를 만들어 PR을 연다.
 3. 한부용이 검토·승인 후 merge한다. 결정 사항은 `audit/decisions.md`에 기록된다.
+4. 결정이 승인되고 파트 문서의 코드 작업 목록이 채워지면 handoff를 남기고 `one-shot-one-cook`에서 새 개발 세션을 연다.
