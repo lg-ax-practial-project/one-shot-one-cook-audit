@@ -1,6 +1,6 @@
 # API - Contract
 
-> **Notion 반영용 수정안 v1.0-초안 (2026-12-11)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> **변경 미리보기 (2026-12-11, 기준 아님)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이**: 명세에만 있는 API 10개 〔임시·G10〕(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔임시·G11〕(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - `plan_version` 의미 〔임시·G7〕: 이 문서는 상태 버전(생성 시 0), D4는 계획 버전(기본 1), 코드는 세션·Agent 두 버전. 결정 전까지 **코드 현행 동작**을 따른다.

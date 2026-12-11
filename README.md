@@ -13,7 +13,9 @@
 
 ## 개발 명세서 현황 (2026-12-11)
 
-📄 **[D1~D6 수정안 보기](standard/specs/README.md)** — Notion 기존 양식 그대로, **Notion 반영용 수정안 v1.0-초안**. 아직 Notion에 반영되지 않았습니다
+📌 **구현 기준은 팀 Notion `개발 명세서`(학원 워크스페이스)와 [결정표](audit/decisions.md)입니다.** Notion에 아직 반영되지 않은 결정은 결정표가 먼저입니다.
+
+참고: [변경 미리보기](standard/specs/README.md) — 결정을 Notion 문서에 넣으면 어떻게 바뀌는지 보여 주는 사본입니다. **기준이 아닙니다.**
 
 | 구분 | 상태 |
 |---|---|
@@ -28,7 +30,7 @@
 
 **기획서 v5 → 결정표 → Notion 개발 명세서(정본) → 수정안(`standard/`, Notion 반영 전)**
 
-위가 아래보다 우선입니다. Notion이 결정표와 다르면 결정표를 따릅니다. 폼보드와 개인 메모는 기준이 아닙니다.
+위가 아래보다 우선입니다. 결정표가 Notion보다 위인 이유는 결정이 Notion에 반영되기까지 시간이 걸리기 때문입니다(반영 전에는 결정표를 따름). 폼보드와 개인 메모는 기준이 아닙니다.
 
 ## 팀원이 할 일
 
@@ -49,7 +51,7 @@
 
 | 경로 | 내용 |
 |---|---|
-| [`standard/specs/`](standard/specs/README.md) | **D1~D6 수정안**(Notion 반영용) |
+| [`standard/specs/`](standard/specs/README.md) | D1~D6 변경 미리보기(기준 아님) |
 | [`standard/parts/`](standard/README.md) | 파트별 할 일·결정 의견 |
 | [`audit/`](audit/decisions.md) | 결정표, 쟁점 목록, 담당 배분, 조사 보고서 |
 | [`sources/`](sources/README.md) | 기획서·Notion 명세 내보내기 사본(12/10, 참고용) |

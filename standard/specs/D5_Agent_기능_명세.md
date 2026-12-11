@@ -1,6 +1,6 @@
 # D5 Agent 기능 명세
 
-> **Notion 반영용 수정안 v1.0-초안 (2026-12-11)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/D5_Agent_기능_명세.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> **변경 미리보기 (2026-12-11, 기준 아님)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/D5_Agent_기능_명세.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - 최신 Agent 설계 진술은 안지성 LangGraph 설계 설명서 v1.1(12/10, `sources/50_team_delivery/agent_graph_안지성/`)이다. 이 문서와 다르면 설명서를 참고하고 차이는 `audit/reports/LG-mapping.md`에 있다.
 > - 안전 최소 시간 〔임시·G3〕: 자동 생성 정책은 `min_elapsed_sec=0`이고 Cooking 검증기는 0이 아닌 값을 거부한다(`validator.py:85`). 기산은 가열 작업의 가열 시작 시각으로 두고 (안지성 의견 12/11, PR #3), 값을 정하면 Planning 생성과 Cooking 검증을 함께 바꾼다.

@@ -1,6 +1,6 @@
 # AGENT - Contract
 
-> **Notion 반영용 수정안 v1.0-초안 (2026-12-11)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/AGENT_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> **변경 미리보기 (2026-12-11, 기준 아님)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/AGENT_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - 측정 요청은 "사용자 직접 확인 요청"으로 읽는다 〔D-001·D-002〕. 미검수 자동 생성 계획의 시작 조건은 〔임시·G16〕.
 
