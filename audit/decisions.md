@@ -54,3 +54,12 @@
 | Agent Cooking | 가라아게 익힘 단계가 사용자 확인 코드를 쓰도록 변경, 측정 스키마·검증 정리, 안내 문구 | 한부용(Cooking 예외) |
 | Backend | `MEASUREMENT` 분기 정리, `SAFETY_CONFIRMATION` 그대로 사용 | 김민 |
 | Flutter | 측정 입력 제거, 기존 안전 확인 대화상자 사용 | 김아현 |
+
+## D-003 개발 명세 정본은 Notion (G6) — 결정됨
+
+| 항목 | 내용 |
+|---|---|
+| 결정 | **개발 명세(D1~D6)의 정본은 Notion 개발 명세서**다. 이 저장소의 `standard/`는 Notion에 반영할 수정안이고, 한부용 로컬 작업 공간(`D:\final_project`)은 개인 작업용이라 기준이 아니다 |
+| 결정일·결정자 | 2026-12-11, 한부용 |
+| 기준 순서 | 기획서 v5 → 결정표 → Notion 개발 명세서 → `standard/` 수정안 → `sources/` 사본 |
+| 남은 것 | 승인된 수정안을 Notion에 옮기는 담당·방식은 PR #2 머지 후 정한다. 모노레포 `docs/contracts/`와 OpenAPI의 역할(G1)은 별도 |

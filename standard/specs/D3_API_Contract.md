@@ -1,12 +1,12 @@
 # API - Contract
 
-> **공통 개발 기준판 v1.0-초안 (2026-12-11)** · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> **Notion 반영용 수정안 v1.0-초안 (2026-12-11)** · 정본은 Notion(D-003) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이**: 명세에만 있는 API 10개 〔임시·G10〕(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔임시·G11〕(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - `plan_version` 의미 〔임시·G7〕: 이 문서는 상태 버전(생성 시 0), D4는 계획 버전(기본 1), 코드는 세션·Agent 두 버전. 결정 전까지 **코드 현행 동작**을 따른다.
 > - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기.
 > - 단계 카드 〔임시·G2〕: Planning `CookingTask`에 `title`·`ingredients[{name, amount_text}]` 추가 → Backend가 같은 task ID로 Session `tasks[]`에 투영. Session `label`은 호환용으로 유지하고 Planning `label`(분류값)을 제목으로 쓰지 않는다.
-> - 단일 출처 〔임시·G6〕·OpenAPI 〔임시·G1〕: 위 결정을 반영한 **뒤에** 라우터에서 `openapi.json`을 재생성하고 CI에서 차이를 검사한다. 정본 위치는 한부용 결정.
+> - 정본은 Notion 〔D-003〕. OpenAPI 〔임시·G1〕: 위 결정을 반영한 **뒤에** 라우터에서 `openapi.json`을 재생성하고 CI에서 차이를 검사한다.
 > - 오류 코드 추가 〔임시·G13〕: `SAFETY_CONFIRMATION_REQUIRED`, `SAFETY_MINIMUM_UNMET`, `GUEST_DISABLED`, `FEATURE_DISABLED`를 11장 표에 추가한다.
 
 

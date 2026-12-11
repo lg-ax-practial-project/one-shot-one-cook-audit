@@ -1,6 +1,6 @@
-# AGENTS.md — 원샷원쿡 공통 개발 기준 저장소
+# AGENTS.md — 원샷원쿡 개발 정합성 작업 저장소
 
-이 저장소는 원샷원쿡 팀의 **공통 개발 기준(최종 개발 명세)**을 둔다. 코드는 [`one-shot-one-cook`](https://github.com/lg-ax-practial-project/one-shot-one-cook)에 있고, 여기서는 고치지 않는다. 이 파일은 팀원이 쓰는 AI 에이전트가 먼저 읽는 지침이다.
+이 저장소는 원샷원쿡 팀의 **결정표와 개발 명세 수정안**을 만들고 검토하는 곳이다. **개발 명세의 정본은 Notion 개발 명세서다**(D-003). 여기서 승인된 수정안은 Notion에 반영된 뒤 기준이 된다. 코드는 [`one-shot-one-cook`](https://github.com/lg-ax-practial-project/one-shot-one-cook)에 있고, 여기서는 고치지 않는다. 이 파일은 팀원이 쓰는 AI 에이전트가 먼저 읽는 지침이다.
 
 - **Codex(GPT)**: 저장소 루트의 이 `AGENTS.md`를 자동으로 읽는다.
 - **Claude Code**: `CLAUDE.md`가 이 파일을 불러온다(`@AGENTS.md`).
@@ -155,10 +155,11 @@ gh issue list --search "mentions:@me"
 
 1. 기획서 v5 (`sources/10_plan/기획_V5_원샷원쿡_(최종본).md`)
 2. **결정표** [`audit/decisions.md`](audit/decisions.md) — 여기에 기록된 결정만 기준이다
-3. 공통 명세 `standard/` (파트 문서 포함)
-4. 이전 명세 D1~D6 (`sources/20_spec/`) — 참고용. 위와 충돌하면 위를 따른다
+3. **Notion 개발 명세서(D1~D6)** — 정본(D-003)
+4. 명세 수정안 `standard/` (파트 문서 포함) — Notion 반영 전 초안. 결정표와 맞고 Notion에 아직 반영되지 않은 내용을 확인할 때 본다
+5. `sources/20_spec/` — Notion 내보내기 사본(12/10). 참고용
 
-Notion 명세, 폼보드, 개인 메모는 기준이 아니다. 결정되지 않은 쟁점은 [`audit/findings.md`](audit/findings.md)에서 "결정 대기"로 본다. 결정 대기 쟁점을 에이전트가 임의로 정해 코드에 반영하지 않는다.
+위가 아래보다 우선한다. Notion이 결정표와 충돌하면 결정표를 따르고 Notion 반영을 요청한다. 폼보드, 개인 메모, 한부용 로컬 작업 공간은 기준이 아니다. 결정되지 않은 쟁점은 [`audit/findings.md`](audit/findings.md)에서 "결정 대기"로 본다. 결정 대기 쟁점을 에이전트가 임의로 정해 코드에 반영하지 않는다.
 
 ## 3. 명세를 바꿀 때
 
