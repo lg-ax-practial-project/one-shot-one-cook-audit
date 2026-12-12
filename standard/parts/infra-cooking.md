@@ -184,7 +184,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 | # | 할 일 | 파일 | 합격 기준 | 근거 |
 |---|---|---|---|---|
-| 1 | **지금 가능, 안지성 2번과 함께**(검증기가 Planning 측정 요구를 검사한다): 가라아게 익힘 단계를 사용자 안전 확인 코드로 바꾸고 측정 스키마·검증·안내 문구 정리. 서버 시각 기준 최소 시간 검사는 유지 | `agent/cooking/engine.py`, `schemas.py`, `validator.py`, `playground/cooking_panel.py`, `agent/tests/test_cooking_generated_policy.py` | Cooking 테스트 통과, 측정 없이 안전 확인으로 완료 | D-001·D-002 |
+| 1 | **진행 중: PR #155 초안(12/12)**, 안지성 브랜치 `claude/project-thread-7g93z5` 위. Cooking이 `DONENESS_CONFIRMED`를 받음, 남은 Backend 테스트 1건은 김민. 원래 할 일: **안지성 2번과 함께**(검증기가 Planning 측정 요구를 검사한다): 가라아게 익힘 단계를 사용자 안전 확인 코드로 바꾸고 측정 스키마·검증·안내 문구 정리. 서버 시각 기준 최소 시간 검사는 유지 | `agent/cooking/engine.py`, `schemas.py`, `validator.py`, `playground/cooking_panel.py`, `agent/tests/test_cooking_generated_policy.py` | Cooking 테스트 통과, 측정 없이 안전 확인으로 완료 | D-001·D-002 |
 | 2 | ~~G7 답변·G5 dev 플래그 확인~~ **완료(12/12, D-009)**. 플래그 켜기는 `AGENT_MODULE` 모듈 이름·추가 키 확인 뒤(`AGENT_MENU_PLANNING`은 `TAVILY_API_KEY` 필요, H23) | `backend/compose.ec2.yaml` | 시연 기능이 dev에서 동작 | D-009 G14 |
 | 3 | **김민 4번 뒤**: CI에서 OpenAPI 생성본·저장본 차이 검사 | `.github/workflows/` | 차이가 있으면 CI 실패 | D-008 G1 |
 | 4 | **안지성이 검수된 시연 계획(ID·버전·지문)을 넘긴 뒤**(먼저 넣으면 시연이 시작되지 않음): Cooking 시작 검사(레시피 ID·버전·계획 지문, 명시적 안전 승인) | Cooking 시작 경로 | 조건이 안 맞으면 시작 거절 | D-006 G16 |
