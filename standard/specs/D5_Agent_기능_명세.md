@@ -1,6 +1,6 @@
 # D5 Agent 기능 명세
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.5, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/D5_Agent_기능_명세.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.6, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/D5_Agent_기능_명세.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - 최신 Agent 설계 진술은 안지성 LangGraph 설계 설명서 v1.1(12/10, `sources/50_team_delivery/agent_graph_안지성/`)이다. 이 문서와 다르면 설명서를 참고하고 차이는 `audit/reports/LG-mapping.md`에 있다.
 > - 안전 최소 시간(G3). 안지성은 실제 가열 작업에 적용하고 가열 시작 시각부터 재는 방향을 제안했다. 적용 작업·최소 시간 값·기산 이벤트는 팀 안전 결정 대기이며 최소 시간 값은 비워 둔다. 승인된 정책값은 Planning 생성기에 반영할 수 있다. Cooking 검증기(`validator.py:85`)는 자동 생성 정책의 0이 아닌 `min_elapsed_sec`를 거부하므로 적용 시 함께 변경한다. 시간 경과만으로 식품 안전을 확정하지 않는다.
@@ -36,7 +36,7 @@
 | Backend 위치 | backend/app/ |
 | Agent 위치 | backend/agent/ |
 | 실행 방식 | Celery Worker에서 Python 함수 직접 호출 |
-| 계약 정본 | app.schemas.contracts 〔임시·G6〕(타입 기준 결정 대기) |
+| 계약 정본 | app.schemas.contracts 〔반영·한부용〕(G6, `openapi.json`은 생성본, CI 차이 검사) |
 | 계약 단계 | C0 연결 검증 / C1 실제 기능 |
 | Vision 모델 | OpenAI 우선, Gemini 비교 |
 | 조리 사진 호출 | 기본 1회 |

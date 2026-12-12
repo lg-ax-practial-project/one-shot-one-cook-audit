@@ -1,6 +1,6 @@
 # Validation
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.5, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/Validation.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.6, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/Validation.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - D-001로 바뀌는 테스트와 TC-19 대체안은 `audit/reports/R2-r2-c2-sonnet-2.md` 4·5절을 따른다.
 
@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | TC-E2E-01 | 카레+가라아게로 API-01 → 폴링 → API-23 | `ready` 후 `cooking`, 모든 task에 `planned_*`, `alerts` 수 = 계획된 알림 수 |
 | TC-E2E-02 | `normal_` 사진 → \(다음\) | GO_NEXT → EVT-01 수락, 다음 task `active` |
-| TC-E2E-03 | `adjust_` 사진 | 버전 +1, 해당 task `duration_s` 증가, 미시작 task 시각은 그대로 〔임시·G9〕, `alerts` 교체 |
+| TC-E2E-03 | `adjust_` 사진 | 버전 +1, 해당 task `duration_s` 증가, 미시작 task 시각은 그대로 〔반영·한부용〕(G9), `alerts` 교체 |
 | TC-E2E-04 | `steam_` 최초 및 재촬영 2회 | 최초+재촬영 최대 2회 후 ANSWER_QUESTION(`waiting_input`) 또는 MEASURE → 답변 근거에 따라 NORMAL·ADJUST·UNKNOWN |
 | TC-E2E-05 | 가라아게 사진 → 사용자 확인 없이 완료 → 확인 후 완료 〔D-001·D-002〕 | 사진 NORMAL로는 충족 안 됨 → `SAFETY_CONFIRMATION_REQUIRED` → 확인 + 최소 시간 충족 후에만 완료(값 〔임시·G3〕, 현재 0초라 검사가 걸리지 않음) |
 | TC-E2E-06 | 가전 설정 승인(mock), 범위 밖 값 승인 | `mock_sent` + `manual_instruction` / 422 `SETTING_OUT_OF_RANGE` |

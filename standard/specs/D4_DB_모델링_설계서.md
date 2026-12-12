@@ -1,6 +1,6 @@
 # D4 DB 모델링 설계서
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.5, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/D4_DB_모델링_설계서.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.6, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/D4_DB_모델링_설계서.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이 〔반영·김민〕(G8)**: 실제 세션·작업·작업 결과·동의·추천은 SQLite `records`(kind별 JSON, 볼륨 `records:/data`)에 저장된다. PostgreSQL에는 사용자·가전·레시피·메뉴요청만 있다. 제출 전에는 옮기지 않고, 운영 정본 이전은 제출 후로 둔다. 이 문서의 세션·작업 테이블은 **목표 설계**다.
 > - 세션당 레시피: 이 문서는 1개, D3·코드는 1~2개 → **1~2개**를 따른다 〔임시·G8〕.
@@ -211,7 +211,7 @@ PK: 기본키, FK: 외래키, UQ: UNIQUE, NN: NOT NULL. NULL 명시 외에는 NO
 | consent_version | TEXT | NN | 당시 동의 버전 |
 | consented_at | TIMESTAMPTZ | NN | 동의 시각 |
 | state | TEXT | DEFAULT planning | 세션 상태 |
-| plan_version | INT | DEFAULT 1 | 계획 버전. D3는 같은 이름을 상태 버전(생성 시 0)으로 쓴다. 의미·초기값 결정 대기 〔임시·G7〕 |
+| plan_version | INT | DEFAULT 1 | 현재 코드는 세션 `plan_version`을 0에서 시작해 계획 재생성 때 +1 한다. 이 테이블의 DEFAULT 1은 코드와 다르며, 저장 구조를 바꿀 때 코드 동작(0 시작)에 맞춘다 〔반영·한부용〕(G7, D3 머리말) |
 | state_version | INT | DEFAULT 0 | 상태 버전 |
 | estimated_duration_s | INT | NULL | 최신 예상 시간 |
 | started_at | TIMESTAMPTZ | NULL | 시작 |

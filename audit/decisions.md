@@ -121,3 +121,18 @@
 | G8 DB | 제출 전 SQLite 유지, D4에 현행 저장 구조 명시, PostgreSQL 이전은 제출 후 |
 | G11·G13·G17 | 현행 API 동작 기준으로 D3에 경로·요청·응답·오류·멱등·동의·작업 상태·완료·추천 더보기를 적는다(김민 작성). 안전 관련 오류 코드는 G3 뒤. 완료 요약 빠진 필드는 김아현과 합의 |
 | 명세 | 임시 개발 명세서 v0.5. D1 머리말·FR-IN-01·FR-COOK-02·03, D2 S07·S08·사진 판단, D3 머리말·13장, D4 머리말 |
+
+## D-009 한부용 자기 파트 제출 반영 — 반영됨
+
+| 항목 | 내용 |
+|---|---|
+| 근거 | `standard/parts/infra-cooking.md`(12/12, `bc9a6fe`) |
+| G6 타입 기준 | 코드 `backend/app/schemas/contracts.py`를 기준으로 하고 `openapi.json`은 생성본. CI가 생성본·저장본 차이를 검사(김민 G1과 같음) |
+| G7 버전 | 코드 현행 동작 유지. 세션 `plan_version` 0 시작·재생성 +1, Agent Cooking `plan_version` 1 시작·상태 변경 +1, `task_revision` 0 시작·단계 변경 +1 |
+| G9 재계산 | 전체 일정 재계산 삭제, 현재 작업 시간만 보정(v5:629) |
+| G14 dev 플래그 | `AGENT_MODULE`·`TEXT_RECOGNITION_ENABLED`·`VIDEO_LINK_RECOGNITION_ENABLED`·`AGENT_MENU_PLANNING`을 `compose.ec2.yaml`에 명시. 남은 것: `AGENT_MODULE` 실제 모듈 이름, dev 서버 실제 값 |
+| G19 기준 순서 | 기획서 v5 → 결정표 → 임시 개발 명세서, 폼보드는 시연·발표 자료. 김주원 작성 의도는 대기 |
+| G3 | 안지성 제안(가열 단계, 가열 시작 기산)과 `MEASURE`=직접 확인, EVT-13 삭제에 동의. **최소 시간 값은 팀장 확정 요청**, 확정 전 구현 금지 |
+| G16 | 안지성 조건(D-006)에 동의. Cooking 시작 검사는 검수된 시연 계획(ID·버전·지문)을 받은 뒤 구현 |
+| G10·G12 | 팀장 조율에 따름(Issue #10) |
+| 명세 | 임시 개발 명세서 v0.6. README, D1·D2 머리말, D2·D3·D6 G9 표시, D3 머리말·4장 머리, D4 `plan_version`, D5 계약 정본 |

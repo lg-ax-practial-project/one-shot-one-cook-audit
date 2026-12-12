@@ -1,9 +1,9 @@
 # API - Contract
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.5, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.6, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 안지성은 승인→Mock 전송 연동 유지를 제안해 팀장 조율 중. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
-> - `plan_version` 의미 〔임시·G7〕: 이 문서는 상태 버전(생성 시 0), D4는 계획 버전(기본 1), 코드는 세션·Agent 두 버전. 결정 전까지 **코드 현행 동작**을 따른다.
+> - 버전 세 층 〔반영·한부용〕(G7, 코드 현행 동작): ① 세션 `plan_version`(앱↔Backend) 시작 0, 계획 재생성 때 +1. ② Agent Cooking `plan_version`(Backend↔Cooking) Backend가 0으로 시작시키면 Cooking이 1로 시작, 상태 변경을 받아들일 때마다 +1. ③ `task_revision` 단계별 시작 0, 그 단계가 바뀔 때마다 +1, 옛 revision 결과는 `STALE_CHECK_RESULT`로 거절. 앱 동작 하나가 Cooking 이벤트 여러 개가 될 수 있어 ①과 ②는 분리한다. 이 문서의 `plan_version`은 ①이다.
 > - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기. 김민 제출은 "상세 계획 생성 때만 받는다, 입력 범위는 김주원·김아현과 합의"로 이 줄과 다르다. 김주원 제출 뒤 정리한다.
 > - 단계 카드 〔반영·안지성〕(G2) Planning이 단계 제목·상세 설명·단계별 재료와 분량을 만든다. 작업 분류용 Planning `label`은 화면 제목으로 쓰지 않고 원문에 없는 단계별 분량은 추정하지 않는다. 〔반영·김민·김아현〕 Backend는 이 값을 같은 `task_id`로 그대로 전달하고 기존 `label`은 유지하며, 화면은 카드에 표시한다. 남은 것: 필드 이름·자료형·누락 표시와 예시 응답 한 쌍(안지성 제시, 김아현 요청. 후보 `title`·`ingredients[{name, amount_text}]`), 재료 분할·재사용 표시 규칙.
 > - 메뉴 인식 〔반영·안지성〕(G5) 메뉴명·자연어·완성 음식 사진에 같은 메뉴 판정 정책을 적용한다. DB를 먼저 조회하고 같은 메뉴가 없으면 허용 조건에 따라 자동 외부 검색한다. 알레르기·제외 조건에는 웹 제안을 하지 않는다. 〔반영·김민〕 기존 TEXT 응답에 `decision`·`menu`·`decision_reason`을 추가하고, 완성 음식 사진은 기존 작업 결과에 판정과 후보를 담는다. 외부 검색은 명시적으로 허용된 경우에만 한다(`allow_external` 기본값 False, 허용 경로에서 True를 넘김 — 안지성 제안과 같음). 남은 것: 외부 검색 비동기 처리 여부(안지성·김민).
@@ -120,7 +120,7 @@ Flutter·FastAPI·LangGraph는 아래 문자열만 씁니다. ★는 v1에서 �
 
 ## 5. API 목록
 
-API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 타입은 1차-A는 6장, 나머지는 생성된 OpenAPI가 기준입니다 〔임시·G6〕(타입 기준 결정 대기).
+API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 타입 기준은 코드 `backend/app/schemas/contracts.py`이고 `openapi.json`은 코드에서 생성한 결과물입니다. CI가 둘의 차이를 검사합니다 〔반영·한부용〕(G6, 김민 G1과 같음). 1차-A는 6장도 참고합니다.
 
 | ID | 단계 | Method / Path | 요청 핵심 | 성공 응답 |
 | --- | --- | --- | --- | --- |
@@ -179,8 +179,8 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 �
 | EVT-02 answer_submitted | 앱 → Agent | task_id, job_id, question_id, answer | `waiting_input` 작업 재개. 같은 질문에 두 번째 답은 409 `INVALID_STATE` | cooking |
 | EVT-03 setting_decided | 앱 | task_id, setting_id, decision, values? | 범위 검증 → 승인·거절. 승인된 정확한 값만 전송. 값이 바뀌면 재승인 필요 | cooking, hold=none |
 | EVT-07 task_started | 앱 | task_id | 선행 조건 확인, `actual_start_at` 기록 | cooking, hold=none |
-| EVT-08 heating_started | 앱 | task_id, appliance_id | `heating_started_at` 기록, 이 작업의 가열 시간은 이 시각 기준 〔임시·G9〕 | cooking, hold=none |
-| EVT-09 time_extension_requested | 앱 | task_id, extra_s(30~600), origin | 잔여 허용 연장 안이면 현재 작업 시간만 연장(후속 일정 재계산 없음) 〔임시·G9〕. 넘으면 422 | cooking, hold=none |
+| EVT-08 heating_started | 앱 | task_id, appliance_id | `heating_started_at` 기록, 이 작업의 가열 시간은 이 시각 기준 〔반영·한부용〕(G9) | cooking, hold=none |
+| EVT-09 time_extension_requested | 앱 | task_id, extra_s(30~600), origin | 잔여 허용 연장 안이면 현재 작업 시간만 연장(후속 일정 재계산 없음) 〔반영·한부용〕(G9). 넘으면 422 | cooking, hold=none |
 | EVT-10 safety_acknowledged | 앱 | safety_id, resolution, confirmed_checks\(\), task_id?, job_id? | `resolved`: `release_checks`를 모두 확인해야 보류 해제. `stop_cooking`: 서버가 같은 트랜잭션에서 세션 취소 | hold=safety |
 | EVT-11 safety_reported ★ | 앱 · 서버 내부 | task_id?, report_text?, utterance_id? | 공통 안전 처리기로 즉시 `hold: safety`. 음성(API-25)·사진 판단도 같은 처리기 사용 | cooking (이미 safety면 멱등) |
 | EVT-12 photo_result_acknowledged ★ | 앱 | task_id, job_id | 해당 job을 `active_jobs`에서 해제. 아직 진행 중이면 `failed`/`STALE_JOB`으로 종결하고 늦은 결과는 버림 | cooking |
@@ -277,7 +277,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 �
 | 보류 중 | Session.`safety`에 메시지와 `release_checks`. 일반 이벤트는 409 `SAFETY_HOLD`, 일반 알림은 중단 |
 | 해제 조건 | 신호 종류별 고정 목록. 연기 → `HEAT_OFF`, `NO_SMOKE` / 불꽃 → `HEAT_OFF`, `NO_FLAME` / 기타 → `HEAT_OFF` |
 | 해제 | EVT-10 `resolved` + `confirmed_checks`에 `release_checks`가 모두 있어야 함. 빠지면 422 `INVALID_INPUT`(`details.missing_checks`). 화면은 항목별 체크 버튼이며 \(확인\) 한 번으로 해제되지 않음 |
-| 해제 후 | 일반 진행 재개 전 가열 작업의 실제 중단·재시작을 사용자 확인으로 기록. 자동 가열 재개·타이머 연장 금지. 아직 시작하지 않은 작업 일정은 재계산하지 않음 〔임시·G9〕 |
+| 해제 후 | 일반 진행 재개 전 가열 작업의 실제 중단·재시작을 사용자 확인으로 기록. 자동 가열 재개·타이머 연장 금지. 아직 시작하지 않은 작업 일정은 재계산하지 않음 〔반영·한부용〕(G9) |
 | 중단 | EVT-10 `stop_cooking` → 세션 `cancelled`, "기기를 직접 꺼 주세요" 안내 |
 | 문구 | 안전 안내는 신호 종류별 고정 문구를 쓰고 LLM이 자유롭게 생성하지 않음 |
 
@@ -318,7 +318,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 �
 | 안전 식별 | 새 위험마다 safety_id 발급. EVT-10은 현재 safety_id와 버전 일치 필요. EVT-11의 안전 신고 자체는 오래된 버전이라도 현재 조리 세션이면 처리; 중복 event_id는 재사용. 취소·완료 후에는 기기 확인 안내만 하고 세션을 재활성화하지 않는다. |
 | 안전 알림 | 사진/음성 요청이 서버에 도달하지 않으면 서버 보류를 보장하지 못한다. 앱은 연결 실패 시에도 안전 안내와 직접 기기 확인 경로 제공. |
 | 전송 결과 | 실제 전송 불명은 unknown. 실패와 구분하며 기기 확인 전 자동/수동 중복 전송 금지. 외부 API 호출은 DB 트랜잭션 밖에서 실행하고 실행 기록으로 중복 억제. 외부 서비스가 멱등성을 지원하지 않으면 정확히 한 번 전송을 보장한다고 표현하지 않는다. |
-| 사진 작업 | 동일 task의 판정 근거 변경은 내부 task_revision으로 감지. 시간 경과로 판정 규칙이 달라지는 경우도 재검증. 다른 작업만 변경되면 현재 상태로 다시 판단(일정 재계산 없음 〔임시·G9〕). |
+| 사진 작업 | 동일 task의 판정 근거 변경은 내부 task_revision으로 감지. 시간 경과로 판정 규칙이 달라지는 경우도 재검증. 다른 작업만 변경되면 현재 상태로 다시 판단(일정 재계산 없음 〔반영·한부용〕(G9)). |
 | Job 복원 | job_id·updated_at으로 작업 응답을 비교. 동일 plan_version의 세션 조회는 클라이언트 요청 순서로 오래된 응답 폐기; 변경·작업 완료 후 다시 조회. active_jobs는 미확인 완료 사진도 포함. |
 | 분석 한도 | EXTENSION_LIMIT은 부분 보정 금지. MEASURE는 검증된 측정 항목이 있을 때만 사용; 없으면 UNKNOWN + ANSWER_QUESTION 또는 직접 확인 안내(질문 근거도 없으면 UNKNOWN + RETAKE 대신 수동 확인용 MEASURE, check_id=null; 안전 완료 불가). |
 | 큐/재개 | DB에 job 접수와 발행 대기 기록을 함께 저장하고 발행 재시도. 추가 답변은 question_id별 중복 방지와 체크포인트 재개 기록으로 한 번 처리. 작업 제한 시간은 대기 입력 시간을 제외한 실행 시간 기준. |
