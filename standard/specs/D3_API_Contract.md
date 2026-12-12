@@ -1,8 +1,8 @@
 # API - Contract
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.7, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.8, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
-> - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 안지성은 승인→Mock 전송 연동 유지를 제안해 팀장 조율 중. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
+> - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 〔D-011〕 팀장: 승인·Mock 전송 유지, 12/14 연동 범위와 Backend 처리는 김민 확인 대기. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - 버전 세 층 〔반영·한부용〕(G7, 코드 현행 동작): ① 세션 `plan_version`(앱↔Backend) 시작 0, 계획 재생성 때 +1. ② Agent Cooking `plan_version`(Backend↔Cooking) Backend가 0으로 시작시키면 Cooking이 1로 시작, 상태 변경을 받아들일 때마다 +1. ③ `task_revision` 단계별 시작 0, 그 단계가 바뀔 때마다 +1, 옛 revision 결과는 `STALE_CHECK_RESULT`로 거절. 앱 동작 하나가 Cooking 이벤트 여러 개가 될 수 있어 ①과 ②는 분리한다. 이 문서의 `plan_version`은 ①이다.
 > - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기. 김민 제출은 "상세 계획 생성 때만 받는다, 입력 범위는 김주원·김아현과 합의"로 이 줄과 다르다. 김주원 제출 뒤 정리한다.
 > - 단계 카드 〔반영·안지성〕(G2) Planning이 단계 제목·상세 설명·단계별 재료와 분량을 만든다. 작업 분류용 Planning `label`은 화면 제목으로 쓰지 않고 원문에 없는 단계별 분량은 추정하지 않는다. 〔반영·김민·김아현〕 Backend는 이 값을 같은 `task_id`로 그대로 전달하고 기존 `label`은 유지하며, 화면은 카드에 표시한다. 남은 것: 필드 이름·자료형·누락 표시와 예시 응답 한 쌍(안지성 제시, 김아현 요청. 후보 `title`·`ingredients[{name, amount_text}]`), 재료 분할·재사용 표시 규칙.
@@ -133,7 +133,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 타입 �
 | 06 | A | POST /v1/sessions/{id}/finish | plan_version | 200 FinishResponse |
 | 11 | B | GET /v1/me | - | 200 Me |
 | 12 | B | POST /v1/me/consents | version, items{privacy, history_storage, test_photo_storage} | 201 version, agreed_at |
-| 13 | B | GET /v1/appliance-candidates | - | 200 source, items\(Candidate\) |
+| 13 | B | GET /v1/appliance-candidates | - | 200 source, items\(Candidate\) 〔D-011〕 S02 화면 보류로 앱 호출 경로 없음. 13·14·08·09·15의 제출 포함 여부는 김민 확인 대기(API 자체는 유지) |
 | 14 | B | GET /v1/appliance-models | category? | 200 items\(Model\) |
 | 08 | B | POST /v1/user-appliances | model_code, source, candidate_id? | 201/200 Appliance |
 | 09 | B | GET /v1/user-appliances | - | 200 items\(Appliance\) |
@@ -333,7 +333,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 타입 �
 
 | 항목 | 제안값 | 이유 | 책임 |
 | --- | --- | --- | --- |
-| 인증 | 시드 사용자별 고정 Bearer 토큰(서버 환경변수), 만료·갱신 없음. HTTPS 필수. 로그인 API는 만들지 않음 | 요구사항에 회원 가입·로그인이 없음. 토큰 형식만 맞춰 두면 나중에 교체 가능 | 김민·한부용 |
+| 인증 | 시드 사용자별 고정 Bearer 토큰(서버 환경변수), 만료·갱신 없음. HTTPS 필수. 로그인 API는 만들지 않음 **〔D-011로 변경 예정〕: 시연용 가상 사용자 선택 로그인을 김민이 추가(김아현과 인터페이스 협의, 제출 후 반영)** | 요구사항에 회원 가입·로그인이 없음. 토큰 형식만 맞춰 두면 나중에 교체 가능 | 김민·한부용 |
 | 실행 환경 | `APP_ENV` = `local` · `dev` · `demo`. `X-Demo-User`는 local만, `verified: false` 규칙은 demo에서 금지 | 개발 편의와 시연 안전을 분리 | 한부용 |
 | 멱등 키 보존 | Redis 24시간. 영구 중복 방지는 DB 유니크 제약(세션 저장 1건, job 적용 1건, 설정 전송 1건)으로 따로 건다 | 키는 네트워크 재시도용, 데이터 무결성은 DB가 책임 | 김민 |
 | 사진 형식 | 앱에서 긴 변 1600px, JPEG 품질 85로 변환 후 업로드. 서버 허용은 JPEG·PNG·WebP 5MB | 업로드·판단 시간을 줄이고 NFR-02(10초) 확보 | 김아현 |
