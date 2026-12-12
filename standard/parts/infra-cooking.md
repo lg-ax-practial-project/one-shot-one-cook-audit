@@ -188,7 +188,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 | 2 | ~~G7 답변·G5 dev 플래그 확인~~ **완료(12/12, D-009)**. 플래그 켜기는 `AGENT_MODULE` 모듈 이름·추가 키 확인 뒤(`AGENT_MENU_PLANNING`은 `TAVILY_API_KEY` 필요, H23) | `backend/compose.ec2.yaml` | 시연 기능이 dev에서 동작 | D-009 G14 |
 | 3 | **김민 4번 뒤**: CI에서 OpenAPI 생성본·저장본 차이 검사 | `.github/workflows/` | 차이가 있으면 CI 실패 | D-008 G1 |
 | 4 | **안지성이 검수된 시연 계획(ID·버전·지문)을 넘긴 뒤**(먼저 넣으면 시연이 시작되지 않음): Cooking 시작 검사(레시피 ID·버전·계획 지문, 명시적 안전 승인) | Cooking 시작 경로 | 조건이 안 맞으면 시작 거절 | D-006 G16 |
-| 5 | **지금 가능**: 재촬영 한도 3회 → 2회 | `backend/agent/cooking/check_rules.py`(`COOKING_RETAKE_LIMIT` 기본값) | 연속 2회 뒤 질문·직접 확인으로 전환 | D-008 G15 |
+| 5 | ~~재촬영 한도 3회 → 2회~~ **변경 불필요(12/12 확인)**: `COOKING_RETAKE_LIMIT=3`은 사진 시도 횟수(최초 1 + 재촬영 2)라 이미 "재촬영 2회"와 같다(`check_rules.py:126`). Backend도 재촬영 2회까지(`sessions.py:165`). 안지성이 경계 테스트로 고정(`d1dbc4e`, 브랜치 `claude/project-thread-7g93z5`) | - | - | D-008 G15 |
 | 6 | **김민과 일정 맞춰서**: G8 PostgreSQL 전환의 dev 적용. 공유 DB 권한·`0003`·`0004` 마이그레이션 확인, API·워커에 `RECORDS_BACKEND=postgresql` 주입(compose), 전환 중 작업 멈춤·SQLite 백업 | `backend/compose.ec2.yaml`, 배포 스크립트 | 전환 뒤 세션·이력 조회 정상, 되돌리기 절차 확인 | D-010 G8 |
 | - | **기다림**: G12 조리 중 사진(팀장 안지성 조율, 연결로 정해지면 Cooking 사진 판단 연결이 생김), G3 최소 시간 값(팀 안전 결정 전 구현 금지), G10 Cooking 가전 처리(승인·Mock 포함 여부는 팀장 조율 중, 정해지면 Cooking 처리 생김), G9 재계산 삭제 의견 | | | |
 
