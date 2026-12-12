@@ -43,7 +43,7 @@
 
 ## 1-3. handoff 작성
 
-작업 단위가 끝날 때, 중단할 때, 한도·오류로 멈출 때 [`handoffs/README.md`](handoffs/README.md) 형식으로 `handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`를 쓴다. 다음 사람이 이 파일만 읽고 이어갈 수 있게 쓴다. 사용자가 정한 것과 에이전트가 한 것을 구분한다. 같은 PR에 함께 올린다.
+작업 단위가 끝날 때, 중단할 때, 한도·오류로 멈출 때 [`handoffs/README.md`](handoffs/README.md) 형식으로 `handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`를 쓴다. 다음 사람이 이 파일만 읽고 이어갈 수 있게 쓴다. 사용자가 정한 것과 에이전트가 한 것을 구분한다. 파트 문서와 같은 커밋으로 올린다.
 
 ## 1-4. 커밋·push는 사용자가 한다 (에이전트는 명령만 안내)
 

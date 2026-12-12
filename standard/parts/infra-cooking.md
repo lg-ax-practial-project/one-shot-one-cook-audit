@@ -184,10 +184,11 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 | # | 할 일 | 파일 | 합격 기준 | 근거 |
 |---|---|---|---|---|
-| 1 | **지금 가능**: 가라아게 익힘 단계를 사용자 안전 확인 코드로 바꾸고 측정 스키마·검증·안내 문구 정리. 서버 시각 기준 최소 시간 검사는 유지 | `agent/cooking/engine.py`, `schemas.py`, `validator.py`, `playground/cooking_panel.py`, `agent/tests/test_cooking_generated_policy.py` | Cooking 테스트 통과, 측정 없이 안전 확인으로 완료 | D-001·D-002 |
-| 2 | **지금 가능, 먼저**: G7 Cooking 버전·`task_revision` 초기값 답변(김민 요청), G5 dev 플래그 확인 | 이 문서 | 의견 칸이 채워짐 | G12·G7·G5 |
+| 1 | **지금 가능, 안지성 2번과 함께**(검증기가 Planning 측정 요구를 검사한다): 가라아게 익힘 단계를 사용자 안전 확인 코드로 바꾸고 측정 스키마·검증·안내 문구 정리. 서버 시각 기준 최소 시간 검사는 유지 | `agent/cooking/engine.py`, `schemas.py`, `validator.py`, `playground/cooking_panel.py`, `agent/tests/test_cooking_generated_policy.py` | Cooking 테스트 통과, 측정 없이 안전 확인으로 완료 | D-001·D-002 |
+| 2 | **지금 가능, 먼저**: G7 Cooking 버전·`task_revision` 초기값 답변(김민 요청), G5 dev 플래그 확인 | 이 문서 | 의견 칸이 채워짐 | G7·G5 |
 | 3 | **김민 4번 뒤**: CI에서 OpenAPI 생성본·저장본 차이 검사 | `.github/workflows/` | 차이가 있으면 CI 실패 | D-008 G1 |
 | 4 | **지금 가능**: Cooking 시작 검사(레시피 ID·버전·계획 지문, 명시적 안전 승인) | Cooking 시작 경로 | 조건이 안 맞으면 시작 거절 | D-006 G16 |
+| 5 | **지금 가능**: 재촬영 한도 3회 → 2회 | `backend/agent/cooking/check_rules.py`(`COOKING_RETAKE_LIMIT` 기본값) | 연속 2회 뒤 질문·직접 확인으로 전환 | D-008 G15 |
 | - | **기다림**: G12 조리 중 사진(팀장 안지성 조율, 연결로 정해지면 Cooking 사진 판단 연결이 생김), G3 최소 시간 값(팀 안전 결정 전 구현 금지), G10 Cooking 가전 처리(승인 후속이라 이번엔 없음), G9 재계산 삭제 의견 | | | |
 
 ## 다른 파트와의 경계

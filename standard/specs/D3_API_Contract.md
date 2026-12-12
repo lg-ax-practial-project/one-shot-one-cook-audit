@@ -2,13 +2,13 @@
 
 > ⚠️ **임시 개발 명세서 — 최종 아님** (v0.5, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
-> - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
+> - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 안지성은 승인→Mock 전송 연동 유지를 제안해 팀장 조율 중. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - `plan_version` 의미 〔임시·G7〕: 이 문서는 상태 버전(생성 시 0), D4는 계획 버전(기본 1), 코드는 세션·Agent 두 버전. 결정 전까지 **코드 현행 동작**을 따른다.
-> - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기.
+> - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기. 김민 제출은 "상세 계획 생성 때만 받는다, 입력 범위는 김주원·김아현과 합의"로 이 줄과 다르다. 김주원 제출 뒤 정리한다.
 > - 단계 카드 〔반영·안지성〕(G2) Planning이 단계 제목·상세 설명·단계별 재료와 분량을 만든다. 작업 분류용 Planning `label`은 화면 제목으로 쓰지 않고 원문에 없는 단계별 분량은 추정하지 않는다. 〔반영·김민·김아현〕 Backend는 이 값을 같은 `task_id`로 그대로 전달하고 기존 `label`은 유지하며, 화면은 카드에 표시한다. 남은 것: 필드 이름·자료형·누락 표시와 예시 응답 한 쌍(안지성 제시, 김아현 요청. 후보 `title`·`ingredients[{name, amount_text}]`), 재료 분할·재사용 표시 규칙.
 > - 메뉴 인식 〔반영·안지성〕(G5) 메뉴명·자연어·완성 음식 사진에 같은 메뉴 판정 정책을 적용한다. DB를 먼저 조회하고 같은 메뉴가 없으면 허용 조건에 따라 자동 외부 검색한다. 알레르기·제외 조건에는 웹 제안을 하지 않는다. 〔반영·김민〕 기존 TEXT 응답에 `decision`·`menu`·`decision_reason`을 추가하고, 완성 음식 사진은 기존 작업 결과에 판정과 후보를 담는다. 외부 검색은 명시적으로 허용된 경우에만 한다(`allow_external` 기본값 False, 허용 경로에서 True를 넘김 — 안지성 제안과 같음). 남은 것: 외부 검색 비동기 처리 여부(안지성·김민).
 > - 공식본은 Notion 〔D-003〕, 진행 중 개발 기준은 이 문서 〔D-004〕. OpenAPI 〔반영·김민〕(G1): 위 결정을 반영한 **뒤에** 라우터에서 `openapi.json`을 재생성하고 CI에서 차이를 검사한다.
-> - 오류 코드 〔반영·김민〕(G13: 현재 API 동작 기준으로 오류별 앱 대응, `Idempotency-Key`가 필요한 요청, 사진 처리·이력 저장 동의를 명시한다. 안전 관련 코드는 결정표를 따르고 G3 최소 시간 값이 정해진 뒤 확정한다): `SAFETY_CONFIRMATION_REQUIRED`, `SAFETY_MINIMUM_UNMET`, `GUEST_DISABLED`, `FEATURE_DISABLED`를 11장 표에 추가한다.
+> - 오류 코드 〔반영·김민〕(G13): 현재 API 동작 기준으로 오류별 앱 대응, `Idempotency-Key`가 필요한 요청, 사진 처리·이력 저장 동의를 명시한다. 확정된 안전 변경은 결정표를 따른다. 〔임시·G13〕 11장 표 추가 후보: `SAFETY_CONFIRMATION_REQUIRED`, `GUEST_DISABLED`, `FEATURE_DISABLED`, `SAFETY_MINIMUM_UNMET`(G3 최소 시간 값이 정해진 뒤).
 
 
 # 원샷원쿡 개발 계약 v1.1 — 최종 합의안
@@ -342,7 +342,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 �
 | 재촬영 | task당 연속 2회 후 추가 질문·직접 확인으로 전환. 코드 기본 3회를 2회로 맞춘다 〔반영·김아현〕(G15) | D1 제안값 | 안지성 |
 | 시간 제한 | 사진 판단 90초, 계획 생성 300초, 앱 사진 대기 안내 60초 (8장) | NFR-01·02 | 안지성·김민 |
 | STT | 기기 STT(ko-KR) 후 텍스트만 전송. 음성 파일은 서버에 보내거나 저장하지 않음 | 구현이 가장 단순하고 음성 원본 저장 부담 감소(발화 텍스트는 개인정보 포함 가능) | 김아현 |
-| 호출어 | 1차는 없음. 마이크 버튼(누르고 말하기). 웹(PWA)에만 구현됨, 제출에 포함 〔반영·김아현〕(G18) | FR-COOK-03 "기술 검증 후 적용" | 김아현 |
+| 호출어 | 호출어 포함(웹·PWA에만 구현, HTTPS Android Chrome 실기기 검증 대기). 마이크 버튼도 유지 〔반영·김아현〕(G18) | FR-COOK-03 "기술 검증 후 적용" | 김아현 |
 | 푸시 | FCM 쓰지 않음. 서버가 계산한 `alerts`로 로컬 알림만 예약 | OS 권한·정책에 따라 예약 알림 제공; 실제 기기 검증 필요 | 김아현 |
 | 실시간 갱신 | 폴링만. SSE·WebSocket 쓰지 않음 | 배포·테스트가 단순하고 2초 지연은 조리에 충분 | 김민 |
 | 요청 제한 | 사용자당 120회/분, 사진 10회/분 | 폴링 2초 = 30회/분의 네 배 여유 | 김민 |

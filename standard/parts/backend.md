@@ -1,7 +1,7 @@
 # 파트 명세: Backend API·세션·DB
 
 - 담당: 김민 (`alsdldhkdwk3-commits`)
-- 상태: **제출 완료 (12/12, 단톡 — audit push 403으로 한부용이 기록, 김민 로컬 커밋 `a5d8f2f`) · 명세 반영 대기**. 올린 내용이 임시 개발 명세서에 반영되면 `audit/decisions.md`에 기록된다(D-005).
+- 상태: **제출 완료 (12/12, 단톡 — audit push 403으로 한부용이 기록, 김민 로컬 커밋 `a5d8f2f`) · 명세 v0.5에 반영(D-007·D-008)**. 올린 내용이 임시 개발 명세서에 반영되면 `audit/decisions.md`에 기록된다(D-005).
 - 코드 범위(`one-shot-one-cook`): `backend/app/**`, `backend/migrations/**`, `backend/openapi.json`
 
 ## 확정된 기준 (결정표)
@@ -31,7 +31,7 @@
 
 ## 12/11 내가 할 일 (모든 팀원 같은 형식)
 
-순서대로 하고, 결과와 의견을 이 문서에 적어 PR로 올린다(브랜치 `spec/backend-1211`, 한부용이 검토·머지). git이 어려우면 단톡으로 한부용에게 보내면 한부용이 기록한다. **마감: 12/12 11:00** — WIP push, 실행 결과, 결정 의견 모두(12/12 15:00 1차 리허설 전) (전체 일정은 [assignments](../../audit/assignments.md)).
+순서대로 하고, (12/11 당시 절차. 12/12부터는 PR 없이 `git pull` 후 main에 바로 push한다.) 결과와 의견을 이 문서에 적어 PR로 올린다(브랜치 `spec/backend-1211`, 한부용이 검토·머지). git이 어려우면 단톡으로 한부용에게 보내면 한부용이 기록한다. **마감: 12/12 11:00** — WIP push, 실행 결과, 결정 의견 모두(12/12 15:00 1차 리허설 전) (전체 일정은 [assignments](../../audit/assignments.md)).
 
 ### 1. 작업 중인 코드 올리기 (WIP 브랜치)
 
@@ -200,10 +200,10 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 | # | 할 일 | 파일 | 합격 기준 | 근거 |
 |---|---|---|---|---|
-| 1 | **지금 가능**: 중심온도 측정 분기 제거, `SAFETY_CONFIRMATION`은 그대로 쓴다 | `app/schemas/contracts.py`, `app/services/agent_cooking.py`, `tests/test_agent_cooking.py` | 계약·Agent 조리 테스트 통과. 측정 없이 완료 가능, 안전 확인이 없으면 `SAFETY_CONFIRMATION_REQUIRED` | D-001·D-002 |
-| 2 | **지금 가능**: 세션에 단계 제목·설명·단계별 재료와 분량을 같은 `task_id`로 전달하고, `label`은 유지. 근거 없는 분량은 만들지 않음 | 세션 투영 코드, 계약 테스트 | 값이 있으면 그대로, 없으면 빈 값(추정 없음). 필드 이름은 안지성 제시 전까지 바꾸기 쉽게 | D-007 G2 |
+| 1 | **한부용 1번·안지성 2번 뒤**(`agent_cooking.py`가 Agent의 `CORE_MEASUREMENT_REQUIRED` 코드로 분기한다): 중심온도 측정 분기 제거, `SAFETY_CONFIRMATION`은 그대로 쓴다 | `app/schemas/contracts.py`, `app/services/agent_cooking.py`, `tests/test_agent_cooking.py` | 계약·Agent 조리 테스트 통과. 측정 없이 완료 가능, 안전 확인이 없으면 `SAFETY_CONFIRMATION_REQUIRED` | D-001·D-002 |
+| 2 | **안지성 1번 뒤**(자리표시 필드로 먼저 시작해도 됨): 세션에 단계 제목·설명·단계별 재료와 분량을 같은 `task_id`로 전달하고, `label`은 유지. 근거 없는 분량은 만들지 않음 | 세션 투영 코드, 계약 테스트 | 값이 있으면 그대로 전달, 분량을 추정하지 않음. 필드 이름·자료형·누락 표시는 안지성 제시대로 | D-007 G2 |
 | 3 | **지금 가능**: TEXT 응답에 `decision`·`menu`·`decision_reason` 추가, 완성 음식 사진은 기존 작업 결과에 판정·후보 | recognitions TEXT 응답, 사진 작업 결과 | 세 필드가 응답에 있다. 외부 검색은 명시 허용 시만(`allow_external` 기본 False) | D-007 G5 |
-| 4 | **지금 가능**: 1~3 뒤 `openapi.json` 재생성 | `backend/openapi.json` | 실행 서버 `/openapi.json`과 차이 없음. CI 차이 검사는 한부용과 맞춤 | D-008 G1 |
+| 4 | **1~3 뒤**: `openapi.json` 재생성 | `backend/openapi.json` | 실행 서버 `/openapi.json`과 차이 없음. CI 차이 검사는 한부용과 맞춤 | D-008 G1 |
 | 5 | **지금 가능**(문서): 실제 쓰는 API·오류·`Idempotency-Key`·동의·작업 상태·완료·추천 더보기를 이 문서 "이 파트의 명세"에 적는다. 한부용이 D3·D4에 옮긴다 | 이 문서 | 이번 제출 사용 범위 표시 | D-008 G8·G10·G11·G13·G17 |
 | - | **기다림**: G12 사진 버튼(안지성 조율), G13 안전 최소 시간 오류 코드(G3), G4 기준 인분 입력(김주원), G5 비동기 여부(안지성과), G7 Cooking 버전(한부용) | | | |
 
