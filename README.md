@@ -19,8 +19,8 @@
 |---|---|
 | 확정 | **D-001** 중심온도 측정 제거 · **D-002** 대신 사용자 안전 확인 + 안전 최소 시간 유지 · **D-003** 공식본은 Notion · **D-004** 진행 중에는 임시 개발 명세서로 개발 · **D-005** 각자 역할대로 올린 내용을 반영 · **D-006** 안지성 제출 반영 |
 | 반영·임시값 | 확정해 반영한 내용은 `〔반영·이름〕`(안지성 반영 완료), 임시 기준은 `〔임시·G번호〕`로 표시했습니다 |
-| 제출 완료·명세 반영 대기 | 김아현의 프론트엔드 의견(G2·G10·G12·G15·G18) — [PR #9](https://github.com/lg-ax-practial-project/one-shot-one-cook-audit/pull/9) 병합 완료 |
-| 아직 안 올라온 것 | **안전 최소 시간 값(G3)**·조리 중 사진(G12)의 Cooking·Backend 의견 · Backend 쟁점 — 김민 · 인분(G4)·폼보드(G19) — 김주원 |
+| 제출 완료·명세 반영 대기 | 김아현의 프론트엔드 의견(G2·G10·G12·G15·G18) — [PR #9](https://github.com/lg-ax-practial-project/one-shot-one-cook-audit/pull/9) 병합 완료 · 김민의 Backend 의견(G1·G2·G4·G5·G7·G8·G10·G11·G12·G13·G17)과 실행 결과 — 12/12 단톡 제출, 한부용 기록 |
+| 아직 안 올라온 것 | **안전 최소 시간 값(G3)**·조리 중 사진(G12)의 Cooking 의견 · 인분(G4)·폼보드(G19) — 김주원 |
 | 알려진 한계 | 코드와 재대조하지 않음. 코드에만 있는 API(G11)는 D3 본문에 아직 없음. Notion 반영 담당은 머지 후 정함 |
 
 쟁점 전체는 [쟁점 목록](audit/findings.md), 확정된 것은 [결정표](audit/decisions.md)에 있습니다.
@@ -42,7 +42,7 @@
 | 팀원 | 파트 문서 | 상태 |
 |---|---|---|
 | 안지성 | [Agent](standard/parts/agent.md) | ✅ 완료 (12/11, #3) · 명세 v0.3에 반영 |
-| 김민 | [Backend](standard/parts/backend.md) | ⬜ 대기 |
+| 김민 | [Backend](standard/parts/backend.md) | ✅ 완료 (12/12, 단톡 제출 — push 403으로 한부용 기록) · 명세 반영 대기 |
 | 김아현 | [Frontend](standard/parts/frontend.md) | ✅ 완료 (12/11, [#9](https://github.com/lg-ax-practial-project/one-shot-one-cook-audit/pull/9)) · 명세 반영 대기 |
 | 김주원 | [데이터·인분](standard/parts/data-servings.md) | 🟡 부분 완료 (12/10 인분 자료 전달) · 남은 것: G4 의견, 가라아게 인분, DB 매칭(김민과), G19 |
 
