@@ -1,6 +1,6 @@
 # Validation
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.6, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/Validation.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.7, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/Validation.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - D-001로 바뀌는 테스트와 TC-19 대체안은 `audit/reports/R2-r2-c2-sonnet-2.md` 4·5절을 따른다.
 

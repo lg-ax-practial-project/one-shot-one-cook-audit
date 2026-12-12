@@ -1,6 +1,6 @@
 # API - Contract
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.6, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.7, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 안지성은 승인→Mock 전송 연동 유지를 제안해 팀장 조율 중. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - 버전 세 층 〔반영·한부용〕(G7, 코드 현행 동작): ① 세션 `plan_version`(앱↔Backend) 시작 0, 계획 재생성 때 +1. ② Agent Cooking `plan_version`(Backend↔Cooking) Backend가 0으로 시작시키면 Cooking이 1로 시작, 상태 변경을 받아들일 때마다 +1. ③ `task_revision` 단계별 시작 0, 그 단계가 바뀔 때마다 +1, 옛 revision 결과는 `STALE_CHECK_RESULT`로 거절. 앱 동작 하나가 Cooking 이벤트 여러 개가 될 수 있어 ①과 ②는 분리한다. 이 문서의 `plan_version`은 ①이다.
