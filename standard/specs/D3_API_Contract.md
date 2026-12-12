@@ -112,7 +112,7 @@ Flutter·FastAPI·LangGraph는 아래 문자열만 씁니다. ★는 v1에서 �
 | alert.kind | task_start, task_end, mid_action, parallel_start |
 | change.source | photo_check, user_request, setting_change |
 | cancel reason | user_stop, safety |
-| event type | task_completed, answer_submitted, setting_decided, task_started, heating_started, time_extension_requested, safety_acknowledged, safety_reported ★, photo_result_acknowledged ★, safety_check_submitted ★ |
+| event type | task_completed, answer_submitted, setting_decided, task_started, heating_started, time_extension_requested, safety_acknowledged, safety_reported ★, photo_result_acknowledged ★ (EVT-13 `safety_check_submitted`는 삭제 〔D-001·D-002〕〔임시·G3〕, 아래 표 참고) |
 | intent | STEP_CONTROL, STATUS_QUERY, VISION_CHECK, TIME_ADJUSTMENT, COOKING_QA, PREFERENCE_UPDATE, SAFETY_REPORT, UNSUPPORTED |
 | client_action | NEXT, PREV, REPEAT, OPEN_CAMERA, CONFIRM_EXTENSION, CONFIRM_PREFERENCE_SAVE, SHOW_SAFETY, NONE |
 
