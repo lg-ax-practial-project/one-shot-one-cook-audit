@@ -1,7 +1,7 @@
 # 파트 명세: 총괄·인프라·Cooking
 
 - 담당: 한부용 (`HBy-cloud`)
-- 상태: **의견 제출(12/12) · 명세 v0.6에 반영(D-009)** — G3 값은 팀장 확정 대기, 실행 확인 3번(dev 서버 설정)은 미확인. 올린 내용을 임시 개발 명세서에 반영하고 `audit/decisions.md`에 기록한다(D-005).
+- 상태: **의견 제출(12/12) · 명세 v0.6에 반영(D-009)** — G3 값은 팀장 확정 대기. 실행 확인 3번 완료(12/12). 올린 내용을 임시 개발 명세서에 반영하고 `audit/decisions.md`에 기록한다(D-005).
 - 코드 범위(`one-shot-one-cook`): `infra`, CI/CD, `backend/agent/cooking/**`(12/8 인수인계, 12/14 제출)
 
 ## 확정된 기준 (결정표)
@@ -37,7 +37,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 |---|---|---|---|---|
 | 1 | `cd backend; python -m pytest -q agent/tests/test_cooking_engine.py agent/tests/test_cooking_appliance_safety.py` | Cooking 엔진·안전 테스트 통과 여부 | 50개 통과 (main `c7ab52e`, 12/12 로컬) | - (WIP 없음) |
 | 2 | 자동 생성 정책에 `min_elapsed_sec`를 0이 아닌 값으로 넣어 검증 | `GENERATED_POLICY_MISMATCH`로 거절 재현(G3) | 재현됨: 60초를 넣으면 `GENERATED_POLICY_MISMATCH`(`validator.py:85`가 0초만 허용) | - |
-| 3 | dev compose(`compose.ec2.yaml`) 플래그와 실제 dev 서버 설정 비교 | G14 목록(값·IP·키는 문서에 적지 않음) |  |  |
+| 3 | dev compose(`compose.ec2.yaml`) 플래그와 실제 dev 서버 설정 비교 | G14 목록(값·IP·키는 문서에 적지 않음) | 12/12 dev 서버 api·worker 컨테이너 확인: `AGENT_COOKING_ENABLED=1`, `DETAILED_PLANNING_ENABLED=1`, `AGENT_MODULE=app.services.fixture_agent`(고정 응답). `TEXT_RECOGNITION_ENABLED`·`VIDEO_LINK_RECOGNITION_ENABLED`·`AGENT_MENU_PLANNING`은 **없음**(꺼짐). `compose.ec2.yaml`과 일치(서버에 숨은 값 없음) | - |
 
 ### 3. 결정 의견 (내 담당)
 
@@ -111,7 +111,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 > **내 의견** (한부용)
 > - 고른 안: 시연 필수 플래그 `AGENT_MODULE`(실제 Agent), `TEXT_RECOGNITION_ENABLED`, `VIDEO_LINK_RECOGNITION_ENABLED`, `AGENT_MENU_PLANNING`을 `compose.ec2.yaml`에 명시한다. 추천 품질 옵션(`RECOGNITION_LLM_REVIEW_MODE`, `RECOGNITION_POPULARITY_ENABLED`, `RECOMMEND_ROLE_MODE`)은 기본값을 유지한다. 서버 실제 값을 확인한 뒤 확정한다. G5 dev 플래그도 이 목록으로 답한다.
 > - 이유: 위 4개는 `compose.ec2.yaml`에 없다. 없으면 `AGENT_MODULE`은 고정 응답(`app.services.fixture_agent`, `config.py:8`)이 되고, 나머지 3개는 꺼진다(`config.py:12,19,21`). `compose.yaml:8`이 `AGENT_MODULE`을 서버 환경값에서 받으므로 서버 `.env`에 있을 수는 있지만, 재배포 때 빠지지 않게 파일에 고정하는 게 안전하다.
-> - 우려·추가로 필요한 정보: `AGENT_MODULE`에 넣을 실제 Agent 모듈 이름 확인 필요(README: "운영 연결은 통합 진행 중", 김민·안지성에게 확인). 서버 실제 값은 실행 확인 3번에서 본다.
+> - 우려·추가로 필요한 정보: 12/12 서버 확인 결과 4개 모두 미설정(`AGENT_MODULE`은 고정 응답). `AGENT_MENU_PLANNING`은 웹 레시피 대체 경로에 `TAVILY_API_KEY`가 함께 필요하다(인프라 H23, 12/10 보류). `AGENT_MODULE`에 넣을 실제 Agent 모듈 이름 확인 필요(README: "운영 연결은 통합 진행 중", 김민·안지성에게 확인). 서버 실제 값은 실행 확인 3번에서 본다.
 
 #### G19. 폼보드를 기준으로 쓸지
 

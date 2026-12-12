@@ -45,7 +45,7 @@
 | 안지성 | [Agent](standard/parts/agent.md) | ✅ 완료 (12/11, #3) · 명세 v0.3에 반영 |
 | 김민 | [Backend](standard/parts/backend.md) | ✅ 완료 (12/12, 단톡 제출 — push 403으로 한부용 기록) · 명세 v0.5에 반영 |
 | 김아현 | [Frontend](standard/parts/frontend.md) | ✅ 완료 (12/11, [#9](https://github.com/lg-ax-practial-project/one-shot-one-cook-audit/pull/9)) · 명세 v0.5에 반영 |
-| 한부용 | [인프라·Cooking](standard/parts/infra-cooking.md) | 🟡 부분 완료 (12/12, `bc9a6fe`) · 명세 v0.6에 반영(D-009) · 남은 것: 실행 확인 3번(dev 서버 플래그) |
+| 한부용 | [인프라·Cooking](standard/parts/infra-cooking.md) | ✅ 완료 (12/12, `bc9a6fe`) · 명세 v0.6에 반영(D-009) · G3 값은 팀장 확정 대기 |
 | 김주원 | [데이터·인분](standard/parts/data-servings.md) | 🟡 부분 완료 (12/10 인분 자료 전달) · 남은 것: G4 의견, 가라아게 인분, DB 매칭(김민과), G19 |
 
 어려우면 단톡으로 한부용에게 보내 주세요.
