@@ -7,7 +7,7 @@
 - 위치: `handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md` (예: `handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md`)
 - 누가: AI 에이전트로 작업한 경우에 쓴다. 문서에 직접 쓴 경우에는 필요 없다.
 - 언제: 작업 단위가 끝날 때, 중단할 때, 사용량 한도·오류로 멈출 때. 작업 중에 코드 저장소(`one-shot-one-cook`)로 옮겨 갔어도 handoff는 **이 audit 저장소에** 쓴다.
-- 제출: 파트 문서와 같은 브랜치의 PR에 함께 올린다(한부용은 main에 바로 push).
+- 제출: 파트 문서와 같은 커밋으로 main에 push한다.
 - 금지: `.env` 값, API 키, 계정 번호, 서버 IP, 접속 주소, 토큰. 개인 대화·메신저 내용 원문.
 - 기존 handoff는 고치지 않는다. 바뀐 내용은 새 handoff로 남긴다.
 

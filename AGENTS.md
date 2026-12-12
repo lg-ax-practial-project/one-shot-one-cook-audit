@@ -73,14 +73,13 @@ git status --short
 ```powershell
 # 2) 커밋과 push
 cd D:\work\one-shot-one-cook-audit
-git switch -c spec/frontend-1211
+git pull
 git add standard/parts/frontend.md handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md
 git commit -m "docs: frontend 12/11 opinions and check results"
-git push -u origin spec/frontend-1211
-gh pr create --fill
+git push
 ```
 
-PR이 열리면 한부용이 검토하고 머지해요. "했어"라고 알려 주시면 PR이 열렸는지 확인할게요.
+push하면 바로 main에 반영돼요. push가 거절(rejected)되면 다시 `git pull` 후 push하고, 충돌이 나면 멈추고 알려 주세요. "했어"라고 알려 주시면 반영됐는지 확인할게요.
 
 ---
 
@@ -134,7 +133,7 @@ gh issue list --search "mentions:@me"
 이 저장소의 세션은 **기준 확인·의견·기록용**이다. 구현할 내용이 임시 개발 명세서에 있어(`〔반영·이름〕` 또는 구현 가능한 `〔임시·G〕` 값, 2절) 실제 코드를 고칠 차례가 되면, 같은 세션에서 계속하지 말고 사용자에게 **코드 저장소(`one-shot-one-cook`)에서 새 개발 세션을 열도록** 안내한다.
 
 1. 지금 세션의 handoff를 먼저 쓴다(1-3절). "다음에 할 일"에 개발 세션이 할 일을 적는다.
-2. 사용자에게 커밋·push를 안내한다(1-4절). 개발 세션이 최신 기준을 raw 링크로 읽으려면 main에 반영돼 있어야 한다. PR 승인 전이면 브랜치 이름을 시작 프롬프트에 적는다.
+2. 사용자에게 커밋·push를 안내한다(1-4절). 개발 세션이 최신 기준을 raw 링크로 읽으려면 main에 push돼 있어야 한다.
 3. 아래 모양의 **시작 프롬프트**를 채워서 `text` 코드 블록으로 준다. 사용자는 코드 저장소 폴더에서 새 세션(Claude Code, Codex, Cursor 등 평소 도구)을 열고 그대로 붙여 넣는다.
 
 ```text
@@ -164,9 +163,8 @@ gh issue list --search "mentions:@me"
 
 ## 3. 명세를 바꿀 때
 
-- **팀원**: 브랜치(`spec/<파트>-<주제>`)를 만들어 PR을 연다. 한부용이 검토하고 머지한다. git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
-- **한부용**: `main`에 바로 커밋·push한다(관리자 예외). PR은 필요 없다.
-- 내 파트 항목은 내가 올린 내용이 머지된 뒤 한부용이 임시 명세에 반영하고 `audit/decisions.md`에 기록한다. 다른 파트와 걸친 항목은 관련 담당끼리 맞추고, 다르면 팀장 안지성이 조율한다.
+- **모두**: `git pull` 후 `main`에 바로 커밋·push한다(12/12부터 PR 필요 없음, 팀원 모두 쓰기 권한). 강제 push와 main 삭제는 막혀 있다. git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
+- 내 파트 항목은 내가 올린 내용이 push된 뒤 한부용이 임시 명세에 반영하고 `audit/decisions.md`에 기록한다. 다른 파트와 걸친 항목은 관련 담당끼리 맞추고, 다르면 팀장 안지성이 조율한다.
 - 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 handoff "남은 일"에 적고 고치지 않는다.
 - 관련 `G` 번호를 적는다.
 - 코드 수정은 `one-shot-one-cook` 저장소에서 자기 파트 작업 목록에 따라 한다.
