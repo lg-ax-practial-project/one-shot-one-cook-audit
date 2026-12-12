@@ -39,11 +39,13 @@
 1. **그 저장소의 지침을 읽고 따른다.** 코드 스타일, 테스트 방법, 브랜치·커밋 규칙은 그쪽이 정한다.
 2. **이 파일의 다음 규칙은 어디서나 계속 지킨다**: 임시값 규칙 지키기(2절: G3 최소 시간 값·G12는 담당 제출 전 반영 금지, 명세에 없는 값을 임의로 정하지 않기), 안전 기준을 결정표 없이 바꾸지 않기·비밀값 금지(4절), handoff 작성(1-3절).
 3. 두 지침이 충돌하면 **멈추고 사용자에게 묻는다.** 무엇을 따랐는지 handoff "따른 지침"에 적는다.
-4. 작업 경로가 바뀌어도 결과 기록(파트 문서 표·의견, handoff)은 **이 audit 저장소에** 남긴다.
+4. 작업 경로가 바뀌어도 결과 기록(파트 문서 표·의견)은 **이 audit 저장소에** 남긴다. handoff는 1-3절대로 로컬에만 둔다.
 
 ## 1-3. handoff 작성
 
-작업 단위가 끝날 때, 중단할 때, 한도·오류로 멈출 때 [`handoffs/README.md`](handoffs/README.md) 형식으로 `handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`를 쓴다. 다음 사람이 이 파일만 읽고 이어갈 수 있게 쓴다. 사용자가 정한 것과 에이전트가 한 것을 구분한다. 파트 문서와 같은 커밋으로 올린다.
+작업 단위가 끝날 때, 중단할 때, 한도·오류로 멈출 때 [`handoffs/README.md`](handoffs/README.md) 형식으로 `handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`를 쓴다. 다음 사람이 이 파일만 읽고 이어갈 수 있게 쓴다. 사용자가 정한 것과 에이전트가 한 것을 구분한다.
+
+**12/13부터 handoff는 커밋하지 않는다**(`.gitignore`로 제외, 12/12까지 올린 것은 그대로 둔다). 자기 컴퓨터의 `handoffs/`에만 두고 `git add`에 넣지 않는다(넣으면 무시된 경로라 add가 실패한다). 팀이 알아야 할 결과·결정·남은 일은 파트 문서에 적어 push한다. 파트 문서의 "handoff도 함께 올린다" 문구는 이 규칙으로 대신한다.
 
 ## 1-4. 커밋·push는 사용자가 한다 (에이전트는 명령만 안내)
 
@@ -61,7 +63,7 @@
 
 ---
 
-바뀐 파일은 `standard/parts/frontend.md`와 `handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md`예요. 아래 두 블록을 차례로 붙여 넣어 주세요. 첫 블록에서 pull 충돌(CONFLICT)이 나거나, 이 두 파일 말고 다른 파일이 보이면 두 번째 블록은 실행하지 말고 알려 주세요.
+바뀐 파일은 `standard/parts/frontend.md`예요. 아래 두 블록을 차례로 붙여 넣어 주세요. 첫 블록에서 pull 충돌(CONFLICT)이 나거나, 이 파일 말고 다른 파일이 보이면 두 번째 블록은 실행하지 말고 알려 주세요.
 
 ```powershell
 # 1) 최신 받기 + 확인
@@ -74,7 +76,7 @@ git status --short
 # 2) 커밋과 push
 cd D:\work\one-shot-one-cook-audit
 git pull
-git add standard/parts/frontend.md handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md
+git add standard/parts/frontend.md
 git commit -m "docs: frontend 12/11 opinions and check results"
 git push
 ```
@@ -98,7 +100,7 @@ push하면 바로 main에 반영돼요. push가 거절(rejected)되면 다시 `g
 - 게시 명령(사용자 승인 후)도 1-4절처럼 자리표시자 없이 채운 코드 블록으로 보여 준다. 예: `gh issue create --title "[결정] G18: APK 공유 수신" --body-file handoffs/2026-12-11/issue-g18.md --label question`. `gh`가 없거나 네트워크가 막혀 있으면 초안만 보여 주고 사용자가 GitHub 웹에서 올리게 안내한다.
 - 승인 질문은 무엇을 어디에 올리는지 한 문장으로 묻는다. 예: "이 결정 요청을 audit 저장소 Issues에 올릴까요?"
 - `@계정` 멘션은 알림이 가므로 사용자가 원할 때만 넣는다.
-- 명세는 Issue가 아니라 담당자가 파트 문서에 올린 내용과 `audit/decisions.md` 반영 기록으로 바뀐다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
+- 명세는 Issue가 아니라 담당자가 파트 문서에 올린 내용과 `audit/decisions.md` 반영 기록으로 바뀐다. Issue는 요청·전달 통로다. 올린 Issue 번호는 파트 문서(또는 로컬 handoff)에 적는다.
 
 **팀 메시지(단톡 등)**: Issue로 올릴 일 중 급한 것, 또는 마감 지연·리허설 결과처럼 바로 알려야 할 것은 메신저에 붙여 넣을 **짧은 메시지 초안**도 함께 쓴다(3~5줄, 링크 포함). 에이전트는 메신저에 직접 보내지 않는다.
 
@@ -132,7 +134,7 @@ gh issue list --search "mentions:@me"
 
 이 저장소의 세션은 **기준 확인·의견·기록용**이다. 구현할 내용이 임시 개발 명세서에 있어(`〔반영·이름〕` 또는 구현 가능한 `〔임시·G〕` 값, 2절) 실제 코드를 고칠 차례가 되면, 같은 세션에서 계속하지 말고 사용자에게 **코드 저장소(`one-shot-one-cook`)에서 새 개발 세션을 열도록** 안내한다.
 
-1. 지금 세션의 handoff를 먼저 쓴다(1-3절). "다음에 할 일"에 개발 세션이 할 일을 적는다.
+1. 지금 세션의 handoff를 먼저 쓴다(1-3절, 로컬). "다음에 할 일"에 개발 세션이 할 일을 적는다.
 2. 사용자에게 커밋·push를 안내한다(1-4절). 개발 세션이 최신 기준을 raw 링크로 읽으려면 main에 push돼 있어야 한다.
 3. 아래 모양의 **시작 프롬프트**를 채워서 `text` 코드 블록으로 준다. 사용자는 코드 저장소 폴더에서 새 세션(Claude Code, Codex, Cursor 등 평소 도구)을 열고 그대로 붙여 넣는다.
 
@@ -140,15 +142,15 @@ gh issue list --search "mentions:@me"
 원샷원쿡 개발을 이어 간다. 먼저 아래를 읽고 따라라.
 1) 공통 지침: https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/AGENTS.md
 2) 내 파트 문서: https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/standard/parts/frontend.md
-3) 직전 기록: https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/handoffs/2026-12-12/0930-ahyun0530-frontend-dev-start.md
+3) 직전 기록: D:\work\one-shot-one-cook-audit\handoffs\2026-12-13\0930-ahyun0530-frontend-dev-start.md (로컬 파일, 읽을 수 없으면 내가 붙여 넣는다)
 이 저장소(one-shot-one-cook)의 자체 지침도 읽고, 충돌하면 멈추고 나에게 물어라(공통 지침 1-2절).
 할 일: 임시 개발 명세서의 내 파트 항목(파트 문서 "코드 작업 목록"이 있으면 그 1번부터). G3 최소 시간 값·G12는 담당 제출 전 구현하지 않는다(공통 지침 2절). 시작 전에 git pull 하고, 작업 브랜치는 dev/ahyun-<주제>로 만든다.
 커밋·push는 내가 한다. 명령만 안내해라(공통 지침 1-4절).
-작업이 끝나거나 멈추면 audit 저장소 handoffs/에 넣을 handoff를 코드 블록으로 써 줘라.
+작업이 끝나거나 멈추면 audit 저장소 handoffs/에 둘 handoff를 코드 블록으로 써 줘라(커밋하지 않는다).
 ```
 
-- 예시의 파트 문서·handoff 링크와 브랜치 이름은 사용자에 맞게 채운다(자리표시자 금지).
-- 개발 세션의 handoff도 audit 저장소 `handoffs/`에 남긴다(작업 경로가 달라도 기록은 한곳).
+- 예시의 파트 문서 링크·handoff 경로와 브랜치 이름은 사용자에 맞게 채운다(자리표시자 금지).
+- 개발 세션의 handoff도 audit 저장소 `handoffs/`에 로컬로 남긴다(커밋하지 않음). 팀이 알아야 할 결과는 파트 문서에 적는다.
 - 개발 세션은 2절 임시값 규칙을 따른다. `〔임시·G〕` 값은 구현할 수 있고, G3 최소 시간 값·G12는 담당자가 올리기 전에 반영하지 않으며, G16은 명세 README 조건대로 한다. 명세에 없는 값이 필요하거나 다른 파트와 맞춰야 하면 1-5절대로 Issue 초안을 쓴다.
 
 ## 2. 기준의 위계
@@ -165,7 +167,7 @@ gh issue list --search "mentions:@me"
 
 - **모두**: `git pull` 후 `main`에 바로 커밋·push한다(12/12부터 PR 필요 없음, 팀원 모두 쓰기 권한). 강제 push와 main 삭제는 막혀 있다. git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
 - 내 파트 항목은 내가 올린 내용이 push된 뒤 한부용이 임시 명세에 반영하고 `audit/decisions.md`에 기록한다. 다른 파트와 걸친 항목은 관련 담당끼리 맞추고, 다르면 팀장 안지성이 조율한다.
-- 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 handoff "남은 일"에 적고 고치지 않는다.
+- 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 파트 문서에 적거나 해당 담당에게 알리고(1-5절) 고치지 않는다.
 - 관련 `G` 번호를 적는다.
 - **확인은 역할별로 각자 한다**(12/12 한부용 제안, 팀장 확인 대기). 새 자료(Notion 갱신본, 폼보드, 팀 메모 등)와 명세·코드의 대조는 **자기 파트 범위만** 자기 에이전트로 확인하고, 결과(틀린 곳·빠진 곳·근거 줄)를 자기 파트 문서에 적어 push한다. 다른 파트 문제를 발견하면 고치지 말고 해당 담당에게 알린다(1-5절). 한부용은 올라온 결과를 명세와 결정표에 반영하고, 인프라·Cooking 범위만 직접 확인한다. 범위 판단이 필요한 것은 팀장 안지성이 정한다.
 - 코드 수정은 `one-shot-one-cook` 저장소에서 자기 파트 작업 목록에 따라 한다.

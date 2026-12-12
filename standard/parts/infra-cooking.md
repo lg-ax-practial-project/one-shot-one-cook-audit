@@ -162,7 +162,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 ### 5. 제출
 
 1. **먼저 `git pull`** → `main`에서 바로 작업 (커밋·push는 에이전트가 명령을 안내하고 본인이 실행, AGENTS.md 1-4)
-2. 위 칸을 채우고 handoff(`handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`, 형식은 [handoffs/README](../../handoffs/README.md))를 함께 커밋·push(커밋 메시지에 G 번호)
+2. 위 칸을 채우고 커밋·push(커밋 메시지에 G 번호). handoff는 로컬에만 둔다(AGENTS.md 1-3)
 3. push한 내용을 임시 개발 명세서에 반영하고 `audit/decisions.md`에 기록한다(D-005). 다른 파트와 걸친 항목은 관련 담당과 맞추고, 다르면 팀장 안지성이 조율한다
 
 - 코드 작업 목록이 채워져 개발을 시작할 때: 이 세션에서 handoff를 쓰고, 코드 저장소에서 **새 개발 세션**을 연다(AGENTS.md 1-7, 에이전트가 시작 프롬프트를 준다).

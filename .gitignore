@@ -8,6 +8,9 @@ private/
 *.pem
 *.key
 
+# Agent handoffs stay local from 12/13 (already committed ones remain tracked)
+handoffs/*/
+
 # OS noise
 .DS_Store
 Thumbs.db
