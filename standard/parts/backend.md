@@ -1,7 +1,8 @@
 # 파트 명세: Backend API·세션·DB
 
 - 담당: 김민 (`alsdldhkdwk3-commits`)
-- 상태: **제출 완료 (12/12, 단톡 — audit push 403으로 한부용이 기록, 김민 로컬 커밋 `a5d8f2f`) · 명세 v0.5에 반영(D-007·D-008)**. 올린 내용이 임시 개발 명세서에 반영되면 `audit/decisions.md`에 기록된다(D-005).
+- 상태: **12/13 구현·검증 현황 갱신. 코드 main ea98a354(#154) 기준. PostgreSQL 실제 전환과 DEV 화면 검증은 아래 현황 참조.**
+- 이전 제출 기록: **제출 완료 (12/12, 단톡 — audit push 403으로 한부용이 기록, 김민 로컬 커밋 `a5d8f2f`) · 명세 v0.5에 반영(D-007·D-008)**. 올린 내용이 임시 개발 명세서에 반영되면 `audit/decisions.md`에 기록된다(D-005).
 - 코드 범위(`one-shot-one-cook`): `backend/app/**`, `backend/migrations/**`, `backend/openapi.json`
 
 ## 확정된 기준 (결정표)
@@ -9,11 +10,20 @@
 - D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: `app/schemas/contracts.py`, `app/services/agent_cooking.py` 측정 분기 제거, `safety_confirmed` 유지
 
-## 담당 제출 대기 (내가 올릴 것)
+## 12/13 현재 현황
 
-- 내 파트에 걸린 항목: G2(Session 투영 — 안지성 생산 쪽은 반영됨 D-006, 필드 이름·자료형은 합의 대기), G4(`base_servings`), G5(TEXT 응답 필드 — 안지성 제안 반영됨 D-006, HTTP·사진 계약은 김민과 합의 대기), G7(`plan_version`), G8(SQLite 알려진 차이), G10·G11(API 목록), G13(오류 코드) → [임시 개발 명세서](../specs/README.md)
+| 항목 | 구현·검증 결과 | 남은 일 |
+|---|---|---|
+| 인분·카레 검색 | #153 변경은 #158 통합으로 반영. Planning이 중첩 원본 인분 근거를 읽도록 후속 반영 | DEV 앱의 인분 변경 표시 확인 |
+| G2 조리 카드 | #156 변경은 #158에 통합. 같은 task_id로 title·ingredients 전달, 기존 label은 설명. 예전 세션 title=null·ingredients=[] | DEV 화면 표시 확인 |
+| D-001·D-002 | #155와 Backend 변경이 #158에 통합. 사용자 익힘 확인 없이 완료 거절, 확인 후 완료하는 로컬 흐름 통과 | DEV 실제 조리 흐름 확인 |
+| G5 인식 | TEXT의 decision·menu·decision_reason, 사진 작업의 판정·후보 전달. 후보마다 recipe_version 포함 | 서로 다른 버전 2·7을 Recognition→Backend로 보존하는 로컬 시험 통과(모의 제공자). 실제 DEV 사진 시험은 별도 |
+| G1 OpenAPI | #158에서 생성 파일 갱신. 코드 라우터와 비교 확인 | DEV 노출 계약 확인 |
+| G8 PostgreSQL | #154 main 병합·DEV 배포 성공, /ready 통과. 현재 기본값은 SQLite | 한부용과 전환 시간·권한·백업·마이그레이션·API/워커 설정 조율 후 실제 전환 |
 
-★G1 OpenAPI 재생성 절차, G8 D4 저장 구조, G10·G11 API 목록, G13 오류 코드, G17 폴링·완료 요약 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
+검증 근거(김민, 12/13): 최신 main과 #154를 합친 로컬 SQLite 전체 테스트 1,134 passed / 4 skipped / 3 xfailed. 같은 코드의 시험 전용 PostgreSQL 16에서 Backend 테스트 101 passed. 이전 재실행·충돌 롤백·사용자 분리 포함. 자동 테스트는 외부 AI 모의 응답을 사용했다. 12/12 실제 OpenAI 글·사진 인식과 Gemini 음성 검증 결과는 #154 및 #156 설명에 기록돼 있다. 배포 성공은 GitHub deploy/dev 상태 및 /ready 결과로 확인했으며, 전체 DEV 화면 동작 확인과 구별한다.
+
+코드 근거: [통합 #158](https://github.com/lg-ax-practial-project/one-shot-one-cook/pull/158), [저장소 전환 #154](https://github.com/lg-ax-practial-project/one-shot-one-cook/pull/154). #153·#155·#156은 통합 후 닫혔다.
 
 ### 참고 자료 (12/11 한부용, 코드 저장소 PR·팀 기록에서 확인)
 
@@ -83,7 +93,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 > - 고른 안: 제출 전에는 SQLite를 유지하고 현행 저장 구조를 D4에 명시한다. PostgreSQL 이전은 제출 후로 미룬다.
 > - 이유: 남은 시간은 재접속·이력 조회 검증에 쓴다.
 > - 우려·추가로 필요한 정보: -
-> - **12/12 변경** (단톡 제출, 한부용 기록): PostgreSQL 단일화로 바꾼다. 향후 회원가입·로그인과 데이터 관리를 고려했고, 로컬에서 단일화 구현·테스트를 마쳤다(PR #154 초안, CI 통과). 실제 DB 이전과 dev 서버 적용은 한부용과 일정을 맞춘다.
+> - **12/12 변경** (단톡 제출, 한부용 기록): PostgreSQL 단일화로 바꾼다. 향후 회원가입·로그인과 데이터 관리를 고려했고, 로컬에서 단일화 구현·테스트를 마쳤다(PR #154 로컬 검증·CI 통과). 실제 DB 이전과 dev 서버 적용은 한부용과 일정을 맞춘다.
 
 #### G10. 명세에만 있는 API 10개 + **가전 작업이 앱 세션에서 진행 불가**
 
@@ -193,21 +203,41 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 ## 이 파트의 명세
 
-(결정 후 작성: API·필드·상태·오류·화면 등 이 파트가 지켜야 할 계약)
+### 백엔드 제출 범위와 실제 계약 (12/13)
+
+| 흐름 | 앱 호출과 처리 |
+|---|---|
+| 동의·세션 | `GET /v1/me`로 동의 상태 조회, `POST /v1/me/consents`로 동의 저장. `POST /v1/sessions`로 계획 접수, `GET /v1/sessions/{session_id}`로 최신 상태 조회. |
+| 조리 진행·완료 | `POST /v1/sessions/{id}/start` → `POST /v1/sessions/{id}/events`에서 작업 완료 → `POST /v1/sessions/{id}/finish`. 최신 `plan_version`을 보내고, 충돌 시 최신 세션을 읽는다. 익힘 확인 단계 완료에는 `safety_confirmed: true`가 필요하다. 진행 중인 이전 측정 계획은 기존 경로로 유지한다. |
+| 작업 조회 | 202 응답의 `job_id`로 `GET /v1/jobs/{job_id}`를 조회한다. 조회 HTTP 200은 작업 성공과 별개다. `queued`·`processing`은 대기, `waiting_input`은 추가 입력 대기, `completed`는 `result`, `failed`는 `error.code`와 `error.message`를 사용한다. |
+| 메뉴 입력·인식 | `POST /v1/recognitions/text`는 즉시 응답한다. 링크·사진은 `POST /v1/menu-recognitions`로 접수하고 작업 결과를 조회한다. 완성 음식 사진 결과는 판정·후보와 다음 행동을 제공한다. 외부 검색을 지원하는 메뉴 계획 요청 `POST /v1/menu-plans`는 `allow_external: true`를 명시해야 검색을 허용한다. |
+| 조리 카드 | 세션 `tasks[]`의 동일 `task_id`에 `title`, `ingredients[{name, amount_text}]`를 전달한다. 예전 세션은 제목 null, 재료 빈 배열이다. 기존 `label`은 설명으로 유지한다. G2 v1.1 통합 코드 기준. |
+| 이력·추천 | `GET /v1/sessions`로 이력 조회. `POST /v1/recommendations`의 `recommendation_set_id`와 `next_cursor`가 있으면 `GET /v1/recommendations/{set_id}?cursor=…`로 다음 페이지를 조회한다. 새 입력을 확정하면 새 추천 결과로 교체한다. |
+| 오류·중복 제출 | 변경 요청 중 스키마에 헤더가 있는 API는 UUID v4 `Idempotency-Key`가 필요하다. 같은 작업의 전송 재시도에는 같은 키를 사용하고 새 작업에는 새 키를 발급한다. 실패는 `error.code`와 `error.message`를 기준으로 처리한다. 상태·버전 충돌은 재조회하고, 안전 확인 누락 시 사용자 확인을 받는다. |
+
+근거는 코드 저장소 `backend/app/api/main.py`, `backend/app/schemas/contracts.py`, `backend/app/services/recommendations.py` 및 main ea98a354다. 새 필드의 DEV 화면 검증은 별도로 기록한다. 공통 D3·D4 변경은 한부용이 반영한다.
 
 ## 코드 작업 목록
 
-12/12 기준, 코드 `one-shot-one-cook` main `c7ab52e`. 위에서부터 한다. 근거는 [결정표](../../audit/decisions.md)와 [임시 개발 명세서 v0.5](../specs/README.md)다. **지금 가능**은 바로 개발해도 된다. **기다림**은 적힌 사람이 정하기 전에는 구현하지 않는다. 브랜치는 `dev/<이름>-<주제>`로 만든다.
+아래 표는 12/12 작업 정의이며, 12/13 상태를 덧붙였다. 코드 `one-shot-one-cook` main `c7ab52e`. 위에서부터 한다. 근거는 [결정표](../../audit/decisions.md)와 [임시 개발 명세서 v0.5](../specs/README.md)다. **지금 가능**은 바로 개발해도 된다. **기다림**은 적힌 사람이 정하기 전에는 구현하지 않는다. 브랜치는 `dev/<이름>-<주제>`로 만든다.
 
 | # | 할 일 | 파일 | 합격 기준 | 근거 |
 |---|---|---|---|---|
-| 1 | **한부용 1번·안지성 2번 뒤**(`agent_cooking.py`가 Agent의 `CORE_MEASUREMENT_REQUIRED` 코드로 분기한다): 중심온도 측정 분기 제거, `SAFETY_CONFIRMATION`은 그대로 쓴다 | `app/schemas/contracts.py`, `app/services/agent_cooking.py`, `tests/test_agent_cooking.py` | 계약·Agent 조리 테스트 통과. 측정 없이 완료 가능, 안전 확인이 없으면 `SAFETY_CONFIRMATION_REQUIRED` | D-001·D-002 |
-| 2 | **안지성 1번 뒤**(자리표시 필드로 먼저 시작해도 됨): 세션에 단계 제목·설명·단계별 재료와 분량을 같은 `task_id`로 전달하고, `label`은 유지. 근거 없는 분량은 만들지 않음 | 세션 투영 코드, 계약 테스트 | 값이 있으면 그대로 전달, 분량을 추정하지 않음. 필드 이름·자료형·누락 표시는 안지성 제시대로 | D-007 G2 |
-| 3 | **지금 가능**: TEXT 응답에 `decision`·`menu`·`decision_reason` 추가, 완성 음식 사진은 기존 작업 결과에 판정·후보 | recognitions TEXT 응답, 사진 작업 결과 | 세 필드가 응답에 있다. 외부 검색은 명시 허용 시만(`allow_external` 기본 False) | D-007 G5 |
-| 4 | **1~3 뒤**: `openapi.json` 재생성 | `backend/openapi.json` | 실행 서버 `/openapi.json`과 차이 없음. CI 차이 검사는 한부용과 맞춤 | D-008 G1 |
-| 5 | **지금 가능**(문서): 실제 쓰는 API·오류·`Idempotency-Key`·동의·작업 상태·완료·추천 더보기를 이 문서 "이 파트의 명세"에 적는다. 한부용이 D3·D4에 옮긴다 | 이 문서 | 이번 제출 사용 범위 표시 | D-008 G8·G10·G11·G13·G17 |
+| 1 | **구현 반영·로컬 검증 완료(#158), DEV 검증 진행**. 기존 선행 조건은 **한부용 1번·안지성 2번 뒤**(`agent_cooking.py`가 Agent의 `CORE_MEASUREMENT_REQUIRED` 코드로 분기한다): 중심온도 측정 분기 제거, `SAFETY_CONFIRMATION`은 그대로 쓴다 | `app/schemas/contracts.py`, `app/services/agent_cooking.py`, `tests/test_agent_cooking.py` | 계약·Agent 조리 테스트 통과. 측정 없이 완료 가능, 안전 확인이 없으면 `SAFETY_CONFIRMATION_REQUIRED` | D-001·D-002 |
+| 2 | **구현 반영·로컬 검증 완료(#158), DEV 검증 진행**. 기존 선행 조건은 **안지성 1번 뒤**(자리표시 필드로 먼저 시작해도 됨): 세션에 단계 제목·설명·단계별 재료와 분량을 같은 `task_id`로 전달하고, `label`은 유지. 근거 없는 분량은 만들지 않음 | 세션 투영 코드, 계약 테스트 | 값이 있으면 그대로 전달, 분량을 추정하지 않음. 필드 이름·자료형·누락 표시는 안지성 제시대로 | D-007 G2 |
+| 3 | **구현 반영·로컬 검증 완료(#158)**: TEXT 응답에 `decision`·`menu`·`decision_reason` 추가, 완성 음식 사진은 기존 작업 결과에 판정·후보 | recognitions TEXT 응답, 사진 작업 결과 | 세 필드가 응답에 있다. 외부 검색은 명시 허용 시만(`allow_external` 기본 False) | D-007 G5 |
+| 4 | **갱신 반영(#158), DEV 계약 확인 진행**: `openapi.json` 재생성 | `backend/openapi.json` | 실행 서버 `/openapi.json`과 차이 없음. CI 차이 검사는 한부용과 맞춤 | D-008 G1 |
+| 5 | **12/13 본 문서에 API 계약·검증 현황 반영**: 실제 쓰는 API·오류·`Idempotency-Key`·동의·작업 상태·완료·추천 더보기를 이 문서 "이 파트의 명세"에 적는다. 한부용이 D3·D4에 옮긴다 | 이 문서 | 이번 제출 사용 범위 표시 | D-008 G8·G10·G11·G13·G17 |
 | - | **기다림**: G12 사진 버튼(안지성 조율), G13 안전 최소 시간 오류 코드(G3), G4 기준 인분 입력(김주원), G5 비동기 여부(안지성과), G7 Cooking 버전(한부용) | | | |
 
 ## 다른 파트와의 경계
 
 (결정 후 작성: 생산자·소비자, 필드 이름, 전환 순서)
+
+### G8 실제 전환 준비 (12/13)
+
+- DATABASE_URL과 RECORDS_BACKEND=postgresql을 API·워커에 함께 적용한다.
+- 새 요청 중지·작업 배출·SQLite 백업 후 기존 DB 이력과 0003·0004 적용 범위를 확인한다.
+- records·guest_tokens·receipts·outbox의 건수와 내용을 이전 도구로 대조한다. 새 쓰기 이후 복귀는 변경분 이관을 검토한다.
+- 배포 이미지에는 scripts·migrations가 없어 같은 커밋의 별도 이전 실행 환경을 준비한다.
+- 권한·전환 시각은 한부용 답변 대기이며, 공용 DB 이전은 실행 전이다.
