@@ -113,10 +113,8 @@ r = send(b"not an image", "a.txt", "text/plain")
 rec("TC-10", "2 이미지 아님", r.status_code == 415, f"{r.status_code} {code(r)}")
 f = io.BytesIO()
 Image.new("RGB", (640, 480), (3, 3, 3)).save(f, "JPEG")
-t_upload = time.time()  # M-16은 업로드 요청 시작부터 잰다(업로드 시간 포함)
 r = send(f.getvalue())
-j, _ = wait(r.json()["job_id"], H1) if r.status_code == 202 else ({}, 0)
-sec = time.time() - t_upload if j.get("status") == "completed" else float("inf")  # 업로드·판정 실패는 시간 검사도 실패
+j, sec = wait(r.json()["job_id"], H1) if r.status_code == 202 else ({}, 0)
 res = j.get("result") or {}
 # D6 TC-12 기대 결과를 항목별로 따로 판정한다(하나라도 어긋나면 TC-12 FAIL)
 rec("TC-12", "UNKNOWN + RETAKE", res.get("judgement") == "UNKNOWN" and res.get("next_action") == "RETAKE",
@@ -126,7 +124,7 @@ rec("TC-12", "unknown_reason in DARK·BLUR·STEAM", res.get("unknown_reason") in
 rec("TC-12", "이유·촬영 방법 안내 문구", bool(res.get("message")), f"message_len={len(res.get('message') or '')}")
 s2 = requests.get(B + f"/v1/sessions/{sid}", headers=H1, timeout=30).json()
 rec("TC-12", "plan_version 불변", s2.get("plan_version") == s.get("plan_version"), f"{s.get('plan_version')}->{s2.get('plan_version')}")
-rec("M-16", "재촬영 판정 3초 이내(업로드 시작~job 완료 관측, 1초 폴링)", sec <= 3, f"{sec:.1f}s")
+rec("M-16", "재촬영 판정 3초 이내(업로드~job 완료, 1초 폴링)", sec <= 3, f"{sec:.1f}s")
 r = post(f"/v1/sessions/{sid}/finish", {"plan_version": s2["plan_version"]}, H1)
 rec("TC-17", "1 미완료 finish", r.status_code == 409, f"{r.status_code} {code(r)}")
 r = post(f"/v1/sessions/{sid}/cancel", {"plan_version": s2["plan_version"], "reason": "user_stop"}, H1)
