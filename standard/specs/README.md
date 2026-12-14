@@ -12,7 +12,7 @@
 | D3 | [API Contract](D3_API_Contract.md) · [AGENT Contract](D3_AGENT_Contract.md) · [Validation](D3_Validation.md) | v1.1 | 김민, 김아현, 안지성 |
 | D4 | [DB 모델링 설계서](D4_DB_모델링_설계서.md) | v1.2 | 김민 |
 | D5 | [Agent 기능 명세](D5_Agent_기능_명세.md) | v2.3 | 안지성 |
-| D6 | [테스트·검증 명세서](D6_테스트_검증_명세서.md) | v0.3 | 한부용 |
+| D6 | [테스트·검증 명세서](D6_테스트_검증_명세서.md) | v0.4 (12/14 실행 결과) | 한부용 |
 
 ## 배포 구성 (dev, 12/14 기준) 〔D-013〕
 
