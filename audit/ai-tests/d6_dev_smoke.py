@@ -1,7 +1,9 @@
 """D6 dev 배포 API 시험 (AI 테스트, 2026-12-14 한부용 세션의 Claude Code 작성).
 
 실행: python audit/ai-tests/d6_dev_smoke.py  (필요: requests, Pillow)
-- 게스트 토큰 2개를 새로 발급해 쓰고(일일 발급 한도를 2 소모), 만든 세션은 마지막에 취소한다.
+- 게스트 토큰 2개를 새로 발급해 쓰고, 만든 세션은 마지막에 취소한다.
+  게스트 한도는 서버 전체 24시간 20개다(모든 사용자 공용). 하루 몇 번만, 시연 당일에는 돌리지 않는다.
+- 판정은 D6 기대 결과를 항목별로 엄격하게 본다(TC-12는 이유 값·안내·버전·시간을 따로 판정).
 - 사진 1장은 실제 Vision 판정을 부른다(외부 AI 호출 1회).
 - 토큰·키는 저장하거나 출력하지 않는다.
 """
@@ -15,6 +17,7 @@ import uuid
 import requests
 from PIL import Image
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows 콘솔(cp949)에서 출력 문자 때문에 중간에 멈추지 않게
 B = os.environ.get("ONECOOK_BASE", "https://d15uha3pqt17lt.cloudfront.net")
 RECIPE = os.environ.get("ONECOOK_RECIPE", "MF-8-v3")  # 카탈로그 카레라이스
 CONSENT = {"version": "v1", "items": {"privacy": True, "history_storage": True, "test_photo_storage": False}}
@@ -87,7 +90,7 @@ sid, job = a.json()["session_id"], a.json()["job_id"]
 d = post("/v1/sessions", body, H1)
 rec("TC-04", "2 진행 중 세션 있음", d.status_code == 409 and code(d) == "ACTIVE_SESSION_EXISTS", f"{d.status_code} {code(d)}")
 j, sec = wait(job, H1)
-rec("TC-03", "계획 작업 완료(reference)", j.get("status") == "completed", f"{j.get('status')} {sec:.1f}s")
+rec("TC-03", "3 계획 완료(한 메뉴 reference, TC-03 일부, 두 메뉴·취향은 미시험)", j.get("status") == "completed", f"{j.get('status')} {sec:.1f}s")
 r = requests.get(B + f"/v1/sessions/{sid}", headers=H2, timeout=30)
 rec("TC-18", "2 다른 사용자 세션", r.status_code == 404, f"{r.status_code} {code(r)}")
 r = requests.get(B + f"/v1/jobs/{job}", headers=H2, timeout=30)
@@ -113,10 +116,15 @@ Image.new("RGB", (640, 480), (3, 3, 3)).save(f, "JPEG")
 r = send(f.getvalue())
 j, sec = wait(r.json()["job_id"], H1) if r.status_code == 202 else ({}, 0)
 res = j.get("result") or {}
-rec("TC-12", "어두운 사진 → 재촬영", res.get("next_action") == "RETAKE",
-    f"{r.status_code} {j.get('status')} judgement={res.get('judgement')} reason={res.get('unknown_reason')} next={res.get('next_action')} {sec:.1f}s")
+# D6 TC-12 기대 결과를 항목별로 따로 판정한다(하나라도 어긋나면 TC-12 FAIL)
+rec("TC-12", "UNKNOWN + RETAKE", res.get("judgement") == "UNKNOWN" and res.get("next_action") == "RETAKE",
+    f"{r.status_code} {j.get('status')} judgement={res.get('judgement')} next={res.get('next_action')}")
+rec("TC-12", "unknown_reason in DARK·BLUR·STEAM", res.get("unknown_reason") in ("DARK", "BLUR", "STEAM"),
+    f"reason={res.get('unknown_reason')}")
+rec("TC-12", "이유·촬영 방법 안내 문구", bool(res.get("message")), f"message_len={len(res.get('message') or '')}")
 s2 = requests.get(B + f"/v1/sessions/{sid}", headers=H1, timeout=30).json()
 rec("TC-12", "plan_version 불변", s2.get("plan_version") == s.get("plan_version"), f"{s.get('plan_version')}->{s2.get('plan_version')}")
+rec("M-16", "재촬영 판정 3초 이내(업로드~job 완료, 1초 폴링)", sec <= 3, f"{sec:.1f}s")
 r = post(f"/v1/sessions/{sid}/finish", {"plan_version": s2["plan_version"]}, H1)
 rec("TC-17", "1 미완료 finish", r.status_code == 409, f"{r.status_code} {code(r)}")
 r = post(f"/v1/sessions/{sid}/cancel", {"plan_version": s2["plan_version"], "reason": "user_stop"}, H1)
