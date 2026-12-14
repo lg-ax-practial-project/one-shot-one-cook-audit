@@ -1,6 +1,6 @@
 # D5 Agent 기능 명세
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.10, 2026-12-14 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/D5_Agent_기능_명세.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.11, 2026-12-14 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/D5_Agent_기능_명세.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - 최신 Agent 설계 진술은 안지성 LangGraph 설계 설명서 v1.1(12/10, `sources/50_team_delivery/agent_graph_안지성/`)이다. 이 문서와 다르면 설명서를 참고하고 차이는 `audit/reports/LG-mapping.md`에 있다.
 > - 안전 최소 시간(G3). 안지성은 실제 가열 작업에 적용하고 가열 시작 시각부터 재는 방향을 제안했다. 적용 작업·최소 시간 값·기산 이벤트는 팀 안전 결정 대기이며 최소 시간 값은 비워 둔다. 승인된 정책값은 Planning 생성기에 반영할 수 있다. Cooking 검증기(`validator.py:85`)는 자동 생성 정책의 0이 아닌 `min_elapsed_sec`를 거부하므로 적용 시 함께 변경한다. 시간 경과만으로 식품 안전을 확정하지 않는다.
@@ -620,7 +620,7 @@ Agent가 매초 실행되거나 DB에 매초 시간을 기록할 필요는 없�
 | STT·TTS | 기존 Flutter STT와 Gemini TTS | 전사문 전달, 짧은 안내 재생 |
 | 선택 기능인 이미지 생성 | 필요 시 GPT Image를 비동기 호출 | 플레이팅 참고 이미지, 화면에 AI 생성 표시 |
 
-GPT-4.1 mini는 1차 통합 후보이며 실제 계정과 평가셋에서 확인한 모델 ID를 환경변수로 고정한다. 운영 호출은 서버 측 OpenAI 클라이언트를 공유하고, 이미지 추출·조리 관찰·자유 질문의 프롬프트와 출력 스키마는 작업별로 둔다. Pydantic으로 출력 스키마를 검증한다. 기존 Catalog 임베딩과 검색 API를 재사용한다.
+GPT-4.1 mini는 1차 통합 후보이며 실제 계정과 평가셋에서 확인한 모델 ID를 환경변수로 고정한다. 〔D-014〕 dev 배포 모델은 12/14부터 **`gpt-6.1-terra`**(사진 인식·조리 중 사진·대화는 `RECOGNITION_VISION_MODEL`, Planning은 `PLANNING_LLM_MODEL`, 배포 설정 `backend/compose.ec2.yaml`). 코드 기본값은 `gpt-4.1-mini` 그대로다. 운영 호출은 서버 측 OpenAI 클라이언트를 공유하고, 이미지 추출·조리 관찰·자유 질문의 프롬프트와 출력 스키마는 작업별로 둔다. Pydantic으로 출력 스키마를 검증한다. 기존 Catalog 임베딩과 검색 API를 재사용한다.
 
 ### 10.1 포장 텍스트 추출과 검증
 
@@ -987,8 +987,8 @@ AGENT_MODULE=agent.entrypoints
 CONTRACT_LEVEL=C0
 
 VISION_PROVIDER=openai
-VISION_MODEL=gpt-4.1-mini
-TEXT_MODEL=gpt-4.1-mini
+VISION_MODEL=gpt-4.1-mini   # 〔D-014〕 dev 실제 값: RECOGNITION_VISION_MODEL=gpt-6.1-terra
+TEXT_MODEL=gpt-4.1-mini     # 〔D-014〕 dev 실제 값: PLANNING_LLM_MODEL=gpt-6.1-terra
 VISION_TIMEOUT_S=25
 
 OPENAI_API_KEY=

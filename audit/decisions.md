@@ -183,3 +183,12 @@
 | 배포 구성 | README "배포 구성" 절 신설: 폼보드 시스템 아키텍처의 기준 |
 | 남은 것 | 12/16 이후 김민 카탈로그 수정용 접속 방법(SSM 포트 포워딩 권한 방식, 한부용) |
 | 명세 | 임시 개발 명세서 v0.10. README 배포 구성·변경 이력, D1 NFR-13, D4 머리말 |
+
+## D-014 dev OpenAI 모델을 gpt-6.1-terra로 변경 — 반영됨
+
+| 항목 | 내용 |
+|---|---|
+| 근거 | 12/14 팀장 안지성 요청("4.1 mini 말고 gpt-6.1-terra"). 한부용이 dev 서버 실제 키로 사전 시험: 모델 조회 OK, 사진 인식 방식(Responses + 이미지 + strict JSON 스키마)·Planning 방식(chat.completions + JSON 스키마) 모두 정상 응답, 2.3~2.4초 |
+| 바뀐 것 | `backend/compose.ec2.yaml` `RECOGNITION_VISION_MODEL`·`PLANNING_LLM_MODEL` = `gpt-6.1-terra`(PR #175). 조리 중 사진 확인·대화는 `RECOGNITION_VISION_MODEL`을 따라감. 코드·코드 기본값(`gpt-4.1-mini`) 변경 없음 |
+| 확인 남음 | 실제 음식·재료 사진 인식 품질, 비용(같은 질문에 출력 토큰 6 → 35), 개발 예산 한도 영향 → 12/15 E2E에서 확인 |
+| 명세 | 임시 개발 명세서 v0.11. README 배포 구성 외부 AI 행·변경 이력, D5 모델 정책·환경 변수 예시 |
