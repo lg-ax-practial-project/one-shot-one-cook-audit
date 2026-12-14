@@ -161,3 +161,15 @@
 | 명세 | 임시 개발 명세서 v0.8. README, D1 FR-ONB-02·03·07·08, D2 화면 목록·앱 진입·S01·S02·S08, D3 인증 행(변경 예정)·API-13·알려진 차이, D3_Validation TC-E2E-08, D6 TC-01(S02 시나리오만 보류, 가전 API 검증은 유지)·E2E-01 |
 | 확인 필요 | 기존 동의 완료 시연 사용자(`user_demo_01`)는 로그인 뒤 S01을 건너뛰는지(D2 앱 진입 규칙상 그렇다). 가전 API 13·14·08·09·15의 제출 포함 여부(김민) |
 
+## D-012 12/12~12/13 코드 병합 반영 (G2·G8·G14·D-001·D-002) — 반영됨
+
+| 항목 | 내용 |
+|---|---|
+| 근거 | 코드 저장소 main: 통합 PR #158(`6551703`, 12/12, #153·#155·#156 포함), G8 #154(`ea98a35`)·#167(`81b0cbb`, 12/13). 김민 [backend.md](../standard/parts/backend.md) 12/13 갱신(`3239dde`·`091b0b1`). 한부용 dev 서버 확인(12/12 플래그, 12/13 전환) |
+| G2 | 필드 이름·자료형 확정: 세션 `tasks[]`의 같은 `task_id`에 `title`(최대 30자, null 가능)·`ingredients[{name, amount_text}]`(최대 30개, 기본 빈 배열). `label`은 설명으로 유지. 남은 것: 재료 분할·재사용 표시 규칙 |
+| G8 | dev 전환 완료(12/13 22:5x~23:08 KST): api·워커 정지 → SQLite 백업 보존 → 이전 도구 `--apply`·대조(records 395·guest_tokens 5·receipts 121·outbox 0) → #167 배포(`RECORDS_BACKEND=postgresql`, CI는 sqlite). 김민 전체 흐름 시험 통과(23:22). 되돌리기: 학원 DB 장애 시 #167 revert로 api·워커 모두 SQLite(전환 뒤 dev 시연 기록만 유실 허용, 김민 합의) |
+| D-001·D-002 | 구현 완료(#158): Planning `DONENESS_CONFIRMATION`·`DONENESS_CONFIRMED`, Cooking은 사용자 확인 없이 완료하지 않고 기준이 안전 규칙 하한보다 약하면 거절. Cooking 테스트 253 passed(main `c4e6e8a`, 12/14) |
+| D3 실제 계약 | 김민 작업 목록 5번 제출(실제 API·작업 상태·`Idempotency-Key`·추천 더보기)을 D3 API Contract 15장으로 옮김 |
+| G14 | dev 실제 값 12/12 확인(compose와 일치). 남은 것: `AGENT_MODULE` 실제 모듈 이름 |
+| 반영하지 않음 | Planning 2차 #159~#166(안지성), #168 중단 메뉴 제외(김민), #157 Android 호출어·손동작(김아현)은 담당 파트 문서 제출 뒤 반영 |
+| 명세 | 임시 개발 명세서 v0.9. README G2·G8·G14·변경 이력, D3 API 머리말 G2·15장, D3 AGENT 머리말, D4 머리말 G8 |

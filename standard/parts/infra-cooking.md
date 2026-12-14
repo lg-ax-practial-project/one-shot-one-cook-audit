@@ -184,14 +184,21 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 | # | 할 일 | 파일 | 합격 기준 | 근거 |
 |---|---|---|---|---|
-| 1 | **진행 중: PR #155 초안(12/12)**, 안지성 브랜치 `claude/project-thread-7g93z5` 위. Cooking이 `DONENESS_CONFIRMED`를 받음, 남은 Backend 테스트 1건은 김민. 원래 할 일: **안지성 2번과 함께**(검증기가 Planning 측정 요구를 검사한다): 가라아게 익힘 단계를 사용자 안전 확인 코드로 바꾸고 측정 스키마·검증·안내 문구 정리. 서버 시각 기준 최소 시간 검사는 유지 | `agent/cooking/engine.py`, `schemas.py`, `validator.py`, `playground/cooking_panel.py`, `agent/tests/test_cooking_generated_policy.py` | Cooking 테스트 통과, 측정 없이 안전 확인으로 완료 | D-001·D-002 |
+| 1 | **완료(12/12)**: #155 내용이 통합 PR #158(`6551703`)로 main에 반영되어 #155는 중복 종료(D-012). 이전 기록: PR #155 초안(12/12), 안지성 브랜치 `claude/project-thread-7g93z5` 위. Cooking이 `DONENESS_CONFIRMED`를 받음, 남은 Backend 테스트 1건은 김민. 원래 할 일: **안지성 2번과 함께**(검증기가 Planning 측정 요구를 검사한다): 가라아게 익힘 단계를 사용자 안전 확인 코드로 바꾸고 측정 스키마·검증·안내 문구 정리. 서버 시각 기준 최소 시간 검사는 유지 | `agent/cooking/engine.py`, `schemas.py`, `validator.py`, `playground/cooking_panel.py`, `agent/tests/test_cooking_generated_policy.py` | Cooking 테스트 통과, 측정 없이 안전 확인으로 완료 | D-001·D-002 |
 | 2 | ~~G7 답변·G5 dev 플래그 확인~~ **완료(12/12, D-009)**. 플래그 켜기는 `AGENT_MODULE` 모듈 이름·추가 키 확인 뒤(`AGENT_MENU_PLANNING`은 `TAVILY_API_KEY` 필요, H23) | `backend/compose.ec2.yaml` | 시연 기능이 dev에서 동작 | D-009 G14 |
 | 3 | **김민 4번 뒤**: CI에서 OpenAPI 생성본·저장본 차이 검사 | `.github/workflows/` | 차이가 있으면 CI 실패 | D-008 G1 |
 | 4 | **안지성이 검수된 시연 계획(ID·버전·지문)을 넘긴 뒤**(먼저 넣으면 시연이 시작되지 않음): Cooking 시작 검사(레시피 ID·버전·계획 지문, 명시적 안전 승인) | Cooking 시작 경로 | 조건이 안 맞으면 시작 거절 | D-006 G16 |
 | 5 | ~~재촬영 한도 3회 → 2회~~ **변경 불필요(12/12 확인)**: `COOKING_RETAKE_LIMIT=3`은 사진 시도 횟수(최초 1 + 재촬영 2)라 이미 "재촬영 2회"와 같다(`check_rules.py:126`). Backend도 재촬영 2회까지(`sessions.py:165`). 안지성이 경계 테스트로 고정(`d1dbc4e`, 브랜치 `claude/project-thread-7g93z5`) | - | - | D-008 G15 |
-| 6 | **김민과 일정 맞춰서**: G8 PostgreSQL 전환의 dev 적용. 공유 DB 권한·`0003`·`0004` 마이그레이션 확인, API·워커에 `RECORDS_BACKEND=postgresql` 주입(compose), 전환 중 작업 멈춤·SQLite 백업 | `backend/compose.ec2.yaml`, 배포 스크립트 | 전환 뒤 세션·이력 조회 정상, 되돌리기 절차 확인 | D-010 G8 |
+| 6 | **완료(12/13, D-012)**: dev 전환·김민 전체 흐름 시험 통과, 되돌리기는 #167 revert. 원래 할 일: G8 PostgreSQL 전환의 dev 적용. 공유 DB 권한·`0003`·`0004` 마이그레이션 확인, API·워커에 `RECORDS_BACKEND=postgresql` 주입(compose), 전환 중 작업 멈춤·SQLite 백업 | `backend/compose.ec2.yaml`, 배포 스크립트 | 전환 뒤 세션·이력 조회 정상, 되돌리기 절차 확인 | D-010 G8 |
 | - | **기다림**: G12 조리 중 사진(팀장 안지성 조율, 연결로 정해지면 Cooking 사진 판단 연결이 생김), G3 최소 시간 값(팀 안전 결정 전 구현 금지), G10 Cooking 가전 처리(승인·Mock 포함 여부는 팀장 조율 중, 정해지면 Cooking 처리 생김), G9 재계산 삭제 의견 | | | |
 
 ## 다른 파트와의 경계
 
 (결정 후 작성: 생산자·소비자, 필드 이름, 전환 순서)
+
+## 김민 확인 요청 답변 (12/14, backend.md "DEV 앱 검증 결과 12/13")
+
+- 12/13 오후 카탈로그 `503 CATALOG_UNAVAILABLE`·로컬 `ConnectionTimeout`의 원인은 **학원 PostgreSQL 서버 디스크 용량 부족**(학원 담당 선생님 확인)이었다. 서버 쪽 네트워크·권한·접속 설정 문제는 아니었다.
+- 18:02 KST 학원 쪽 임시 복구 뒤 연결 정상. 같은 날 G8 전환 후 김민 전체 흐름 시험(23:14~23:22, 생성→조리→익힘 확인→완료→저장→재조회) 통과.
+- 12/14 09:36 KST: api·워커 healthy, 학원 DB 연결 OK(records 437). 용량 근본 해결은 선생님 답변 대기라 다시 끊길 수 있다. 끊기면 dev 전체가 멈추므로 #167을 되돌린다(D-012).
+- backend.md의 "현재 기본값 SQLite", "권한·전환 시각은 한부용 답변 대기"는 김민이 갱신해 주세요.

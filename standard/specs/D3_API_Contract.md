@@ -1,11 +1,11 @@
 # API - Contract
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.8, 2026-12-12 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.9, 2026-12-14 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이**: 명세에만 있는 API 10개 〔반영·김민〕(G10: 이번 제출은 가전 등록·조회와 모델별 설정 안내까지, 승인·모의 전송은 후속. 〔D-011〕 팀장: 승인·Mock 전송 유지, 12/14 연동 범위와 Backend 처리는 김민 확인 대기. 참고 영상은 현재 `GET /v1/reference-video`를 쓴다. 나머지는 제출 포함 여부를 항목별로 표시한다)(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔반영·김민〕(G11: 실제 쓰는 API의 경로·요청·응답·오류를 추가하고 이번 제출 사용 범위를 표시한다)(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - 버전 세 층 〔반영·한부용〕(G7, 코드 현행 동작): ① 세션 `plan_version`(앱↔Backend) 시작 0, 계획 재생성 때 +1. ② Agent Cooking `plan_version`(Backend↔Cooking) Backend가 0으로 시작시키면 Cooking이 1로 시작, 상태 변경을 받아들일 때마다 +1. ③ `task_revision` 단계별 시작 0, 그 단계가 바뀔 때마다 +1, 옛 revision 결과는 `STALE_CHECK_RESULT`로 거절. 앱 동작 하나가 Cooking 이벤트 여러 개가 될 수 있어 ①과 ②는 분리한다. 이 문서의 `plan_version`은 ①이다.
 > - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기. 김민 제출은 "상세 계획 생성 때만 받는다, 입력 범위는 김주원·김아현과 합의"로 이 줄과 다르다. 김주원 제출 뒤 정리한다.
-> - 단계 카드 〔반영·안지성〕(G2) Planning이 단계 제목·상세 설명·단계별 재료와 분량을 만든다. 작업 분류용 Planning `label`은 화면 제목으로 쓰지 않고 원문에 없는 단계별 분량은 추정하지 않는다. 〔반영·김민·김아현〕 Backend는 이 값을 같은 `task_id`로 그대로 전달하고 기존 `label`은 유지하며, 화면은 카드에 표시한다. 남은 것: 필드 이름·자료형·누락 표시와 예시 응답 한 쌍(안지성 제시, 김아현 요청. 후보 `title`·`ingredients[{name, amount_text}]`), 재료 분할·재사용 표시 규칙.
+> - 단계 카드 〔반영·안지성〕(G2) Planning이 단계 제목·상세 설명·단계별 재료와 분량을 만든다. 작업 분류용 Planning `label`은 화면 제목으로 쓰지 않고 원문에 없는 단계별 분량은 추정하지 않는다. 〔반영·김민·김아현〕 Backend는 이 값을 같은 `task_id`로 그대로 전달하고 기존 `label`은 유지하며, 화면은 카드에 표시한다. 〔D-012〕 필드 확정(코드 #158): `title`(최대 30자, 없으면 null)·`ingredients[{name, amount_text}]`(최대 30개, 없으면 빈 배열, `amount_text`는 null 가능), 예전 세션은 `title=null`·`ingredients=[]`. 남은 것: 재료 분할·재사용 표시 규칙.
 > - 메뉴 인식 〔반영·안지성〕(G5) 메뉴명·자연어·완성 음식 사진에 같은 메뉴 판정 정책을 적용한다. DB를 먼저 조회하고 같은 메뉴가 없으면 허용 조건에 따라 자동 외부 검색한다. 알레르기·제외 조건에는 웹 제안을 하지 않는다. 〔반영·김민〕 기존 TEXT 응답에 `decision`·`menu`·`decision_reason`을 추가하고, 완성 음식 사진은 기존 작업 결과에 판정과 후보를 담는다. 외부 검색은 명시적으로 허용된 경우에만 한다(`allow_external` 기본값 False, 허용 경로에서 True를 넘김 — 안지성 제안과 같음). 남은 것: 외부 검색 비동기 처리 여부(안지성·김민).
 > - 공식본은 Notion 〔D-003〕, 진행 중 개발 기준은 이 문서 〔D-004〕. OpenAPI 〔반영·김민〕(G1): 위 결정을 반영한 **뒤에** 라우터에서 `openapi.json`을 재생성하고 CI에서 차이를 검사한다.
 > - 오류 코드 〔반영·김민〕(G13): 현재 API 동작 기준으로 오류별 앱 대응, `Idempotency-Key`가 필요한 요청, 사진 처리·이력 저장 동의를 명시한다. 확정된 안전 변경은 결정표를 따른다. 〔임시·G13〕 11장 표 추가 후보: `SAFETY_CONFIRMATION_REQUIRED`, `GUEST_DISABLED`, `FEATURE_DISABLED`, `SAFETY_MINIMUM_UNMET`(G3 최소 시간 값이 정해진 뒤).
@@ -356,3 +356,20 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 타입 �
 1차-A 완료: 7개 스텁 라우트로 S05→S06→S07→S10→S11 연결. 이후 API-22·29 및 1차-B 통합. 최종 완료: 동의부터 이력까지 실제 배포 E2E, 안전·동시성·스키마 테스트 통과. 테스트 명세는 VALIDATION.md를 따른다.
 
 권장 배치: docs/contracts/{API-CONTRACT.md,AGENT-CONTRACT.md,VALIDATION.md,openapi.json}, backend/app/schemas.py, packages/agent_contract.py, packages/cooking_core/, tests/contract/, tests/fixtures/. 실제 import 경로는 저장소 구조에 맞춰 조정한다. 기존 D3 v2는 참고용 보관.
+
+## 15. 이번 제출 실제 계약 〔반영·김민〕(12/13, D-012)
+
+김민 [backend.md](../parts/backend.md) "백엔드 제출 범위와 실제 계약 (12/13)"을 옮겼다. 근거 코드는 `backend/app/api/main.py`, `backend/app/schemas/contracts.py`, `backend/app/services/recommendations.py`(main `ea98a354` 기준). 위 장과 다르면 이 표가 현재 코드 동작이다.
+
+| 흐름 | 앱 호출과 처리 |
+|---|---|
+| 동의·세션 | `GET /v1/me`로 동의 상태 조회, `POST /v1/me/consents`로 동의 저장. `POST /v1/sessions`로 계획 접수, `GET /v1/sessions/{session_id}`로 최신 상태 조회. |
+| 조리 진행·완료 | `POST /v1/sessions/{id}/start` → `POST /v1/sessions/{id}/events`로 작업 완료 → `POST /v1/sessions/{id}/finish`. 최신 `plan_version`을 보내고, 충돌하면 최신 세션을 다시 읽는다. 익힘 확인 단계 완료에는 `safety_confirmed: true`가 필요하다 〔D-001·D-002〕. |
+| 작업 조회 | 202 응답의 `job_id`로 `GET /v1/jobs/{job_id}` 조회. 조회 HTTP 200은 작업 성공과 별개다. `queued`·`processing`은 대기, `waiting_input`은 추가 입력 대기, `completed`는 `result`, `failed`는 `error.code`·`error.message`를 쓴다. |
+| 메뉴 입력·인식 | `POST /v1/recognitions/text`는 즉시 응답. 링크·사진은 `POST /v1/menu-recognitions`로 접수하고 작업 결과를 조회한다. 완성 음식 사진 결과는 판정·후보와 다음 행동을 준다(후보마다 `recipe_version` 포함). 외부 검색을 쓰는 메뉴 계획 요청 `POST /v1/menu-plans`는 dev에서 꺼져 있다(G14). |
+| 조리 카드 | 세션 `tasks[]`의 같은 `task_id`에 `title`, `ingredients[{name, amount_text}]`. 예전 세션은 제목 null, 재료 빈 배열. 기존 `label`은 설명으로 유지(G2 v1.1). |
+| 이력·추천 | `GET /v1/sessions`로 이력 조회. `POST /v1/recommendations`의 `recommendation_set_id`와 `next_cursor`가 있으면 `GET /v1/recommendations/{set_id}?cursor=…`로 다음 페이지. 새 입력을 확정하면 새 추천 결과로 바꾼다. |
+| 오류·중복 제출 | 스키마에 헤더가 있는 변경 요청은 UUID v4 `Idempotency-Key`가 필요하다. 같은 작업의 재전송에는 같은 키, 새 작업에는 새 키. 실패는 `error.code`·`error.message`로 처리한다. |
+
+- 저장소: 위 기록은 dev에서 PostgreSQL에 저장된다(G8, 12/13 전환).
+- 검증(김민, 12/13): 로컬 SQLite 전체 1,134 passed·4 skipped·3 xfailed, 시험용 PostgreSQL 16 Backend 101 passed(외부 AI는 모의 응답). dev 전체 흐름(생성→조리→익힘 확인→완료→저장→재조회)은 12/13 23:22 김민 시험 통과.
